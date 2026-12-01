@@ -5117,10 +5117,13 @@ async function main() {
     let sourceName = provider.id === 'local-parser' ? 'local-parser' : `${provider.id}-api`;
     const recordError = (err, { retryable = false } = {}) => {
       failedTargets++;
+      const kind = classifyFetchError(err);
+      const code = kind === 'network' ? err.cause?.code ?? err.code : undefined;
       const entry = {
         company: company.name,
         error: err.message,
-        kind: classifyFetchError(err),
+        kind,
+        code: typeof code === 'string' ? code : undefined,
         status: err.status ?? observation.lastStatus,
       };
       errors.push(entry);
@@ -5839,12 +5842,11 @@ async function main() {
 
   const persistentlyDead = [];
   const newlyDeadSlug = [];
-  const newlyDeadNetwork = [];
 
   // All error kinds can reach the 🚨 persistent list (auth/server/unknown
   // included — a WAF that 403s the scanner every run is coverage decay too).
-  // Below threshold, only slug_gone/network keep their dedicated warnings;
-  // auth/server/unknown stay in the one-off `Errors (N):` print below.
+  // Network errors keep their diagnostic codes in the summary at any streak.
+  // Slug warnings are listed separately only below the persistent threshold.
   for (const e of [...unreachableTargets, ...networkTargets, ...otherErrors.filter((x) => x.kind),
     ...unverifiedZeroTargets.map(company => ({ company, kind: 'unverified_zero' }))]) {
     const streak = currentStreaks.get(e.company) || 1;
@@ -5852,8 +5854,6 @@ async function main() {
       if (!persistentlyDead.includes(e.company)) persistentlyDead.push(e.company);
     } else if (e.kind === 'slug_gone') {
       if (!newlyDeadSlug.some(x => x.company === e.company)) newlyDeadSlug.push(e);
-    } else if (e.kind === 'network') {
-      newlyDeadNetwork.push(e);
     }
   }
 
@@ -5884,10 +5884,10 @@ async function main() {
   if (unverifiedZeroTargets.length > 0) {
     console.log(`⚠️  ${unverifiedZeroTargets.length} target(s) returned zero jobs without a successful HTTP response: ${unverifiedZeroTargets.join(', ')}`);
   }
-  if (newlyDeadNetwork.length > 0) {
-    console.log(`\nNetwork errors (${newlyDeadNetwork.length}):`);
-    for (const e of newlyDeadNetwork) {
-      console.log(`  ✗ ${e.company}: ${e.error}`);
+  if (networkTargets.length > 0) {
+    console.log(`\nNetwork errors (${networkTargets.length}):`);
+    for (const e of networkTargets) {
+      console.log(`  ✗ ${e.company}: ${e.error}${e.code ? ` (${e.code})` : ''}`);
     }
   }
   if (otherErrors.length > 0) {
@@ -5959,7 +5959,7 @@ async function main() {
       duplicates: totalDupes,
       added: verifiedOffers.length,
       added_urls: verifiedOffers.map(offer => offer.url),
-      errors: errors.map(({ company, error }) => ({ company, error })),
+      errors: errors.map(({ company, error, code }) => ({ company, error, code })),
       unverified_zero: unverifiedZeroTargets,
       // Boards read only partly (lib/board-truncation.mjs), so automation can
       // tell a short read from a complete one without parsing stdout.

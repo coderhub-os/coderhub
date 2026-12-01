@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chmodSync, lstatSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 import { atomicWriteFile, isIgnorableDirectoryFsyncError } from '../scan.mjs';
@@ -21,8 +21,8 @@ function workspace(portals) {
   return root;
 }
 
-function runJson(root) {
-  return spawnSync(process.execPath, [SCAN, '--dry-run', '--json'], {
+function runJson(root, nodeArgs = []) {
+  return spawnSync(process.execPath, [...nodeArgs, SCAN, '--dry-run', '--json'], {
     cwd: root,
     env: {
       ...process.env,
@@ -149,6 +149,35 @@ test('--json returns exit 2 and structured errors for a partial failure', () => 
       company: 'Broken Co',
       error: 'unknown provider: provider-that-does-not-exist',
     }]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('a DNS lookup failure reports the cause code in the summary and JSON', () => {
+  const root = workspace([
+    'tracked_companies:',
+    '  - name: Failed Board',
+    '    provider: builtin',
+    'job_boards: []',
+    '',
+  ].join('\n'));
+  try {
+    const preload = join(root, 'mock-dns-failure.mjs');
+    writeFileSync(preload, [
+      `import provider from ${JSON.stringify(new URL('../providers/builtin.mjs', import.meta.url).href)};`,
+      "provider.fetch = async () => {",
+      "  const cause = Object.assign(new Error('getaddrinfo ENOTFOUND example.com'), { code: 'ENOTFOUND' });",
+      "  throw new TypeError('fetch failed', { cause });",
+      "};",
+    ].join('\n'));
+
+    const result = runJson(root, ['--import', pathToFileURL(preload).href]);
+    assert.equal(result.status, 2, describeSpawn(result));
+    assert.match(result.stderr, /Failed Board: fetch failed \(ENOTFOUND\)/);
+    assert.deepEqual(JSON.parse(result.stdout).errors, [
+      { company: 'Failed Board', error: 'fetch failed', code: 'ENOTFOUND' },
+    ]);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
