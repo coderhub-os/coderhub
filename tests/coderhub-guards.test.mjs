@@ -8,7 +8,8 @@
 // by USER_PATHS) (A5), or the router `modes` block losing one of the coderhub skills
 // or pointing at a SKILL.md that is missing or misnamed (D5b), or a gh
 // issue/pr call in the sync workflow left without a target repo (A4), or the
-// web UI dropping out of SYSTEM_PATHS or losing its brand or palette (D20/D22).
+// web UI dropping out of SYSTEM_PATHS or losing its brand or palette (D20/D22),
+// or mentoria/ losing its protection or its untrusted-content rules (D25).
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join, relative } from 'path';
 import { pathToFileURL } from 'url';
@@ -68,6 +69,28 @@ for (const dir of coderhubSkills) {
   if (!systemPaths.some((e) => covers(e, dir))) fail(`${dir} is not covered by SYSTEM_PATHS (A5): clients would never get it`);
   else if (user.length > 0) fail(`${dir} is claimed by USER_PATHS (${user.join(', ')}) (A5): the updater would skip it`);
   else pass(`${dir} is shipped by SYSTEM_PATHS`);
+}
+
+// 3g. D25 — mentoria/ is the versioned channel with the mentor. The updater
+// never touches it (USER_PATHS), its script ships (SYSTEM_PATHS), the template
+// never ships a file inside it, and its content is untrusted.
+{
+  if (userPaths.includes('mentoria/')) pass('mentoria/ is in USER_PATHS (D25)');
+  else fail('mentoria/ left USER_PATHS (D25): apply could overwrite the mentor files');
+  for (const f of ['coderhub-mentoria.mjs', 'lib/coderhub-mentoria.mjs']) {
+    if (systemPaths.includes(f)) pass(`${f} is shipped by SYSTEM_PATHS (D25)`);
+    else fail(`${f} is not in SYSTEM_PATHS (D25): clients would never get it`);
+  }
+  const shipped = (existsSync(join(ROOT, 'mentoria')) ? listTree(join(ROOT, 'mentoria'), {}) : []).map((f) => relative(ROOT, f));
+  if (shipped.length === 0) pass('the template ships nothing under mentoria/ (D25)');
+  else fail(`the template ships files under mentoria/ (D25), which only live in each client repo: ${shipped.join(', ')}`);
+  const untrusted = block(read('AGENTS.md'), 'mentoria-untrusted');
+  if (untrusted && untrusted.includes('Untrusted External Content') && untrusted.includes('mentoria/')) pass('AGENTS.md marks mentoria/ as untrusted content (D25)');
+  else fail('AGENTS.md lost the mentoria-untrusted block (D25)');
+  if (read(`${SKILLS}/coderhub-mentoria/SKILL.md`).includes('Untrusted External Content')) pass('coderhub-mentoria carries the untrusted-content marker (D25)');
+  else fail('coderhub-mentoria/SKILL.md lost the "Untrusted External Content" reference (D25)');
+  if (read('.github/workflows/no-user-data.yml').includes('/^mentoria\\//')) pass('the no-user-data guard blocks mentoria/ in PRs (D25)');
+  else fail('no-user-data.yml no longer blocks mentoria/ (D25)');
 }
 
 // 3d. D20 — the web UI ships to clients and shows the CoderHub OS brand.
@@ -144,7 +167,7 @@ for (const rel of WEB_BRAND) {
 // 3c. D5b — the router `modes` block maps the coderhub skills to SKILL.md files that exist.
 const router = read('.agents/skills/career-ops/SKILL.md');
 const modes = block(router, 'modes');
-const MODE_SKILLS = ['coderhub-linkedin', 'coderhub-readme-github', 'coderhub-banner', 'coderhub-traducir', 'coderhub-portafolio', 'coderhub-panel', 'coderhub-workbook'];
+const MODE_SKILLS = ['coderhub-linkedin', 'coderhub-readme-github', 'coderhub-banner', 'coderhub-traducir', 'coderhub-portafolio', 'coderhub-panel', 'coderhub-workbook', 'coderhub-mentoria'];
 if (!modes) fail('router lost the coderhub modes block (D5b)');
 else {
   for (const name of MODE_SKILLS) {

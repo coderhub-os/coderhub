@@ -60,6 +60,7 @@ jobs:
               /^jds\//,
               /^writing-samples\//,
               /^batch\//,
+              /^mentoria\//, // coderhub (D25): solo vive en el repo de cada cliente
             ];
             // Tracked scaffolding that legitimately lives under those dirs.
             //

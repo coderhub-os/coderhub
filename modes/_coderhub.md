@@ -42,3 +42,5 @@ Las respuestas cortas ("sí", "listo, lo guardé en `reports/012-acme.md`") no n
 ## 5. Menú
 
 Cuando el usuario corre `/coderhub` sin argumentos, mostrá el menú de Discovery Mode del router con el título `CoderHub — Centro de comando`, cada comando como `/coderhub X` y cada descripción en español, en una línea.
+
+Si existe `mentoria/`, antes del menú va el saludo de mentoría: la próxima sesión y las tareas que quedan, en una o dos líneas (sección "Saludo" de `.agents/skills/coderhub-mentoria/SKILL.md`).
