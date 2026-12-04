@@ -102,7 +102,7 @@ else pass('the web UI icon is the CoderHub isotipo');
 // `.career-ops-web`, `CAREER_OPS_*`), the upstream repo constant of the
 // unrendered Report a bug pill, and the OS scheduler ids, which the
 // install/uninstall scripts in web/scripts must match byte for byte.
-const WEB_ID = /\.career-ops-web|CAREER_OPS_|career-ops[:.][a-z]|career-ops-[a-z]|@\/lib\/career-ops"|"\.\/career-ops"|career-ops recurring scan|io\.career-ops\.scheduled-scan|"career-ops-hq\/career-ops"/g;
+const WEB_ID = /\.career-ops-web|CAREER_OPS_|career-ops[:.][a-z]|career-ops-[a-z]|@\/lib\/career-ops"|"\.\/career-ops"|career-ops recurring scan|io\.career-ops\.scheduled-scan|"career-ops web"|"career-ops-hq\/career-ops"/g;
 const webLeaks = [];
 for (const file of listTree(join(ROOT, 'web', 'src'), { match: /\.(tsx?|mjs)$/ })) {
   if (/\.test\./.test(file)) continue;
@@ -192,9 +192,12 @@ visible['modes/update.md (rate-limited)'] = block(read('modes/update.md'), 'rate
 visible['update-system.mjs (.gitignore header)'] = (updater.match(/^  '# Added by .*$/m) || [null])[0];
 visible['doctor.mjs (header)'] = (read('doctor.mjs').match(/console\.log\('\\n[^']*doctor'\)/) || [null])[0];
 const agents = read('AGENTS.md');
-for (const b of ['title', 'update-prompt', 'rate-limited', 'what-is', 'ready', 'manifesto', 'hired-wall']) {
+for (const b of ['title', 'update-prompt', 'rate-limited', 'what-is', 'manifesto', 'hired-wall']) {
   visible[`AGENTS.md (${b})`] = block(agents, b);
 }
+// Since v1.41.0 the onboarding steps and the community asks live in modes/_*.md (#6693).
+visible['modes/_onboarding.md (ready)'] = block(read('modes/_onboarding.md'), 'ready');
+visible['modes/_community-asks.md (community-asks)'] = block(read('modes/_community-asks.md'), 'community-asks');
 // The `capa` and router `presentation` blocks name "career-ops" on purpose:
 // they are the render rule that hides it. Only the router's front matter is checked.
 visible['router (front matter)'] = (router.match(/^---\n[\s\S]*?\n---/) || [null])[0];

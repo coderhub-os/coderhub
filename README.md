@@ -256,4 +256,4 @@ Tu CV (`cv.md`), tu perfil (`config/profile.yml`), el tracker (`data/`), los rep
 
 ## Licencia
 
-Código bajo licencia [MIT](LICENSE).
+Código bajo licencia [MIT](LICENSE). Los datos del registro de empresas (`employers/`) están bajo CC BY 4.0: ver [employers/LICENSE](employers/LICENSE).
