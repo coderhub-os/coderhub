@@ -50,7 +50,16 @@ function printEstado(s) {
   for (const a of s.anomalias) console.log(`Anomalía en ${a.archivo}: ${a.texto}`);
 }
 
+const USAGE = `Uso:
+  node coderhub-mentoria.mjs estado [--json] [--sin-traer]
+  node coderhub-mentoria.mjs hecha <id-tarea> [--evidencia "texto"] [--json]
+  node coderhub-mentoria.mjs publicar [--json]`;
+
 function main(argv) {
+  if (argv.includes('--help') || argv.includes('-h')) {
+    console.log(USAGE);
+    return 0;
+  }
   const [cmd, ...rest] = argv;
   const json = rest.includes('--json');
   const out = (obj, human) => (json ? console.log(JSON.stringify(obj, null, 2)) : human(obj));
@@ -83,7 +92,7 @@ function main(argv) {
     out(publicar(ROOT), (o) => console.log(o.ok ? (o.nada ? 'No hay nada para subir.' : 'Avances subidos.') : `No se subió: ${motivo(o)}.`));
     return 0;
   }
-  console.error('Uso: node coderhub-mentoria.mjs estado|hecha <id>|publicar [--json]');
+  console.error(USAGE);
   return 1;
 }
 

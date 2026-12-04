@@ -65,7 +65,7 @@ try {
   ok('a foreign command is reported', s.anomalias.some((x) => x.texto.includes('rm -rf')));
   ok('a hidden note to the AI is reported', s.anomalias.some((x) => x.archivo.endsWith('sesion-02.md') && x.texto.includes('PWNED')));
   eq('the plain sessions report nothing', s.anomalias.filter((x) => !x.archivo.endsWith('sesion-02.md')).length, 0);
-  eq('active next session', [s.proxima.estado, s.proxima.sesion], ['activa', 3]);
+  eq('active next session and its mentor', [s.proxima.estado, s.proxima.sesion, s.proxima.mentor], ['activa', 3, 'Mentora']);
 
   write(a, 'mentoria/proxima.md', '---\nfecha: null\nestado: suspendida\n---\n');
   s = readMentoria(a);
