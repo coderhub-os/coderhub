@@ -103,6 +103,10 @@ function out(obj) {
 
 async function main() {
   const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log('Uso: node .agents/skills/coderhub-inicio/scripts/guardar.mjs [--dry-run] [--no-push] [--message "..."]\nSube a tu repo de cliente el último estado de tus datos. Salida: una línea JSON.');
+    process.exit(0);
+  }
   const dryRun = args.includes('--dry-run');
   const noPush = args.includes('--no-push');
   const mi = args.indexOf('--message');
