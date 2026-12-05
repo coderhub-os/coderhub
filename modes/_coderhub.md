@@ -39,6 +39,16 @@ Para resultados, resúmenes y updates:
 
 Las respuestas cortas ("sí", "listo, lo guardé en `reports/012-acme.md`") no necesitan estructura.
 
-## 5. Menú
+## 5. Menú y próximo paso
 
-Cuando el usuario corre `/coderhub` sin argumentos, mostrá el menú de Discovery Mode del router con el título `CoderHub — Centro de comando`, cada comando como `/coderhub X` y cada descripción en español, en una línea.
+- `/coderhub` sin argumentos corre `coderhub-inicio` (primer arranque o "tu próximo paso"), no el menú.
+- `/coderhub menu` (o "qué comandos hay") muestra el menú de Discovery Mode del router con el título `CoderHub — Centro de comando`, cada comando como `/coderhub X` y cada descripción en español, en una línea.
+- Al terminar cualquier tarea, el próximo paso que proponés es **uno solo**, no una lista de opciones.
+
+## 6. La búsqueda llega en el Módulo 6
+
+El orden de CoderHub es: lecciones primero, búsqueda después. Si el cliente pide `scan`, `pipeline`, `batch`, `apply` o evaluar una oferta y en `data/workbook.md` la lección **1-3** (su banda salarial y su rol) no está `hecha`, avisale en una línea antes de seguir y **seguí igual**, sin frenar:
+
+> Ojo: todavía no definiste tu rol y tu banda (Módulo 1). Lo hago igual, pero va a puntuar con lo provisorio de la call. Cuando quieras, hacemos la 1-3.
+
+Una vez por sesión, no en cada oferta.

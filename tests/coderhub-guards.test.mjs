@@ -144,7 +144,7 @@ for (const rel of WEB_BRAND) {
 // 3c. D5b — the router `modes` block maps the coderhub skills to SKILL.md files that exist.
 const router = read('.agents/skills/career-ops/SKILL.md');
 const modes = block(router, 'modes');
-const MODE_SKILLS = ['coderhub-linkedin', 'coderhub-readme-github', 'coderhub-banner', 'coderhub-traducir', 'coderhub-portafolio', 'coderhub-panel', 'coderhub-workbook'];
+const MODE_SKILLS = ['coderhub-linkedin', 'coderhub-readme-github', 'coderhub-banner', 'coderhub-traducir', 'coderhub-portafolio', 'coderhub-panel', 'coderhub-workbook', 'coderhub-inicio'];
 if (!modes) fail('router lost the coderhub modes block (D5b)');
 else {
   for (const name of MODE_SKILLS) {
@@ -156,6 +156,23 @@ else {
     else if (fmName !== name) fail(`${rel} front matter name is "${fmName}", expected "${name}" (D5b)`);
     else pass(`router modes block resolves ${name}`);
   }
+}
+
+// 3g. D26 — the first run is CoderHub's, and guardar never pushes outside a client repo.
+for (const rel of ['AGENTS.md', 'modes/_onboarding.md']) {
+  const b = block(read(rel), 'first-run');
+  if (!b) fail(`${rel} lost the coderhub first-run block (D26)`);
+  else if (!b.includes('.agents/skills/coderhub-inicio/SKILL.md')) fail(`${rel} first-run block no longer points at coderhub-inicio (D26)`);
+  else pass(`${rel} first-run block points at coderhub-inicio (D26)`);
+}
+{
+  const g = await import(pathToFileURL(join(ROOT, `${SKILLS}/coderhub-inicio/scripts/guardar.mjs`)).href);
+  const yes = ['https://github.com/coderhub-os/coderhub-ana-perez.git', 'git@github.com:coderhub-os/coderhub-ana-perez.git'];
+  const no = ['https://github.com/coderhub-os/coderhub.git', 'https://github.com/coderhub-os/coderhub', 'https://github.com/someone/coderhub-ana.git', ''];
+  if (yes.every(g.isClientRemote) && !no.some(g.isClientRemote)) pass('guardar only pushes to client repos (D26)');
+  else fail('guardar.isClientRemote accepts the template or a foreign remote, or rejects a client repo (D26)');
+  if (g.isExcluded('.env') && g.isExcluded('documents/diplomas/titulo.pdf') && g.isExcluded('data/offers/acme.pdf') && !g.isExcluded('cv.md')) pass('guardar keeps secrets and third-party documents out (D26)');
+  else fail('guardar.isExcluded lets a secret or a third-party document through (D26)');
 }
 
 // 3f. D23 — the workbook writes comp amounts and _profile.md sections in the

@@ -121,6 +121,10 @@ Some users enable plugins (external integrations). If an enabled plugin ships a 
 
 ### First Run — Onboarding (IMPORTANT)
 
+<!-- coderhub:start first-run (D26) -->
+**CoderHub OS: the first run is `coderhub-inicio`, not the upstream onboarding.** When `node doctor.mjs --json` reports `onboardingNeeded` (no `dataRootError`) or `cv.md` is missing, and the user greets you, says they are just starting, runs `/coderhub` with nothing after it, or asks for anything that needs their profile, read `.agents/skills/coderhub-inicio/SKILL.md` and follow section A. It asks only for what is missing (CV, LinkedIn, the call transcript), writes the profile and the portals with provisional role and pay from the call, and ends by sending the user to lesson 1-1. It never asks about spend tier, portals, filters or recurring scans: those come with the lessons. `modes/_onboarding.md` is only its reference for the `cv.md` shape and the `onboard-write.mjs` answers. The doctor rules below (`dataRootError`, `unpersonalized`) still apply.
+<!-- coderhub:end first-run -->
+
 Before an evaluation, scan, application draft, tracker operation, or another career workflow that needs the user profile, check whether the system is set up:
 
 ```bash
