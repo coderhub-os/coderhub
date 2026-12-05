@@ -53,11 +53,15 @@ export const EXCLUDE_DIRS = [
 
 export const MAX_BYTES = 5 * 1024 * 1024;
 
+// Excluidos que no se informan: son cientos de archivos y no le dicen nada al cliente.
+const QUIET_DIRS = ['data/cache/', 'data/parser-output/'];
+
 export function isExcluded(rel) {
   const p = rel.split(sep).join('/');
   const base = p.split('/').pop();
   if (base.startsWith('.env')) return 'secreto';
   if (base === '.DS_Store' || base === '.gitkeep') return 'sistema';
+  if (QUIET_DIRS.some((d) => p.startsWith(d))) return 'sistema'; // caché regenerable: ni se lista
   if (EXCLUDE_DIRS.some((d) => p.startsWith(d))) return 'excluido';
   return null;
 }

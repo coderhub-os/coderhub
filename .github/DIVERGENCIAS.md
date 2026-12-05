@@ -129,3 +129,4 @@ Desde v2.3.0 (D24) el updater de un cliente busca el release en **su propio repo
 | v2.3.0 | v1.40.0 (`9170fed5`, igual que v2.2.0) |
 | v2.4.0 | v1.41.0 (`22a615dd`, el tag del release, más el fix de CI `15d82cbd` de `main`) |
 | v2.5.0 | v1.41.0 (`22a615dd`, igual que v2.4.0) |
+| v2.5.1 | v1.41.0 (`22a615dd`, igual que v2.5.0) |
