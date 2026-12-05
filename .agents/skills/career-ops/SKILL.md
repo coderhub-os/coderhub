@@ -33,11 +33,16 @@ license: MIT
 | `traducir` (o `traducir cv`, `traducir linkedin`, `traducir portafolio`) | `.agents/skills/coderhub-traducir/SKILL.md` |
 | `portafolio` (o `armá mi portafolio`, `actualizá mi portafolio`) | `.agents/skills/coderhub-portafolio/SKILL.md` |
 | `panel` (o `ui`, `abrime el panel`) | `.agents/skills/coderhub-panel/SKILL.md` |
-| `workbook` (o `leccion`, `lección`, `ejercicio`, con o sin número: `leccion 3-2`, `workbook resumen`) | `.agents/skills/coderhub-workbook/SKILL.md` |
+| `workbook` (o `leccion`, `lección`, `ejercicio`, con o sin número: `leccion 3-2`, `workbook resumen`; también "terminé la 3-2") | `.agents/skills/coderhub-workbook/SKILL.md` |
+| (vacío: `/coderhub` sin nada), `inicio`, `guardar` | `.agents/skills/coderhub-inicio/SKILL.md` |
 
-En el menú de Discovery Mode, sumá estas 7 líneas antes de la de `update`:
+**`/coderhub` sin nada ya no muestra el menú (D26):** corre `coderhub-inicio` (primer arranque o "tu próximo paso"). El menú de Discovery Mode se muestra con `/coderhub menu` (o "qué comandos hay"). Un JD o una URL sin sub-comando siguen yendo al auto-pipeline.
+
+En el menú de Discovery Mode, sumá estas 9 líneas antes de la de `update`:
 
 ```
+  /coderhub               → Tu próximo paso (dónde estás y qué lección sigue)
+  /coderhub guardar       → Subí tus datos (CV, perfil, cuaderno) a tu repo de GitHub
   /coderhub linkedin      → Optimizá tu perfil de LinkedIn para LinkedIn Recruiter
   /coderhub readme-github → Armá el README de tu perfil de GitHub
   /coderhub banner        → Generá los banners de LinkedIn y GitHub (3 estilos)

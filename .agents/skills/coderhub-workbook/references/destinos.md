@@ -6,7 +6,7 @@ Reglas comunes:
 
 - Todo con OK del cliente (Step 5 del `SKILL.md`), mostrando antes → después si ya había algo.
 - Escribís **lo que el cliente confirmó**, no tu versión mejorada.
-- Los archivos de datos del cliente están en `DATA_ROOT` y son suyos: el updater nunca los toca y no se suben a GitHub.
+- Los archivos de datos del cliente están en `DATA_ROOT` y son suyos: el updater nunca los toca. Se suben a su repo solo con `coderhub-inicio/scripts/guardar.mjs` (D26), nunca con un `git add` a mano.
 
 ## `config/profile.yml`
 
