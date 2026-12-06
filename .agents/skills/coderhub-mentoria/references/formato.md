@@ -16,7 +16,7 @@ Todo va en UTF-8, con front matter YAML entre `---`. Las fechas van como texto: 
 ---
 numero: 5
 fecha: 2026-12-08
-fathom: https://fathom.video/calls/123
+fathom: https://fathom.video/share/AbC123xyz   # el link de COMPARTIR (fathom.video/share/…); el de /calls/ pide cuenta de Fathom y el cliente no entra
 semaforo: verde          # verde | amarillo | rojo
 tarea:
   - id: s05-t1           # único en todo el repo: letras, números, punto, guion

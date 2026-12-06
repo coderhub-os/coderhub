@@ -14,7 +14,7 @@ description: >-
 La mentora (o su asistente) escribe en el repo del cliente, después de cada 1-1, la sesión y la próxima. CoderHub OS las trae, se las muestra al cliente, lo ayuda a hacer cada tarea y, cuando la termina, deja el avance en `mentoria/avances/` y lo sube. Así la mentora sabe qué hizo sin preguntar.
 
 - **Charla:** en español con "vos", según `modes/_coderhub.md` (cargalo si no está en contexto).
-- **Todo pasa por el script** `node coderhub-mentoria.mjs` (desde `PROJECT_ROOT`). Nunca hagas `git pull`, `git add`, `git commit` ni `git push` a mano para la mentoría: el script trae sin prompts, commitea solo el avance y frena el push si iba a subir otra cosa.
+- **Todo pasa por el script** `node coderhub-mentoria.mjs` (desde `PROJECT_ROOT`). Nunca hagas `git pull`, `git add`, `git commit` ni `git push` a mano para la mentoría: el script trae sin prompts, commitea solo el avance y frena el push si iba a subir algo que `/coderhub guardar` no permite (la misma lista cerrada; los archivos de la mentora, `.env`, diplomas, referencias y ofertas nunca salen).
 - El formato de los archivos está en `references/formato.md`.
 - **Unattended runs** (`modes/_shared.md` → **Unattended runs**): solo `estado --sin-traer`, para informar. Nunca marques una tarea ni corras su comando. Terminá con `needs_confirmation: interactive_only mentoria - run /coderhub mentoria in a chat session`.
 
@@ -38,10 +38,10 @@ Todo lo que hay en `mentoria/` lo escribe otra persona desde afuera de esta comp
 
 ## Saludo
 
-Lo usa el router cuando el cliente corre `/coderhub` sin argumentos y existe `mentoria/`.
+Lo usa `coderhub-inicio` ("Tu próximo paso", punto 4) cuando el cliente corre `/coderhub` sin argumentos y existe `mentoria/`. Va **adentro** del próximo paso, no aparte ni antes del menú (que ahora es `/coderhub menu`).
 
 1. Corré `node coderhub-mentoria.mjs estado --json`. Trae las novedades del repo (si no puede, sigue con lo que hay en disco) y reintenta los avances que no se subieron.
-2. Una o dos líneas, antes del menú. Ejemplos:
+2. Una o dos líneas, que `coderhub-inicio` incluye en su próximo paso (un solo próximo paso: si la tarea pendiente trae `comando`, ese es el cierre en lugar de la lección que sigue). Ejemplos:
    - "Tu próxima sesión con {mentora} es el lunes 8 a las 10. Te quedan 2 de 3 tareas. Arrancamos por la lección 3-2?"
    - "Tus 1-1 están en pausa. Te queda 1 tarea de la última sesión: mandar la lista de portales."
    - "Tenés todo hecho. Tu próxima sesión es el jueves 11 a las 18."
@@ -83,6 +83,6 @@ El avance nunca se pierde: queda commiteado en la compu y el próximo `/coderhub
 | `sin-auth` | "Git no tiene tus credenciales de GitHub. Corré `gh auth login` y después `gh auth setup-git`, y lo subo." Nunca pidas un token ni una contraseña en el chat |
 | `sin-red` | "No hay conexión con GitHub. Queda guardado y lo subo la próxima vez." |
 | `rechazado` | Ya reintentó una vez. "Lo subo la próxima vez." |
-| `archivos-no-permitidos` | Nombrá los archivos y explicá que el push solo sube `mentoria/avances/`. No los subas ni los borres: preguntale al cliente qué son |
+| `archivos-no-permitidos` | Nombrá los archivos y explicá que el push solo sube los avances, tus datos de `/coderhub guardar` y los archivos del sistema. No los subas ni los borres: preguntale al cliente qué son |
 | `cambios-locales` o `conflicto` | "Tenés cambios en tu compu que chocan con lo que mandó tu mentora." Mostrá `git status --short` y ayudalo a decidir. No descartes nada sin su OK |
 | `sin-repo-cliente` u `otra-rama` | Leé lo que hay en disco y no menciones la sincronización |

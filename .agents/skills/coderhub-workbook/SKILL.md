@@ -22,7 +22,7 @@ El workbook de CoderHub, hecho conversación. Cada lección de Skool termina con
 | Lo que escribe el cliente | Qué hacés |
 |---|---|
 | `/coderhub workbook` | **Progreso** (sección "Progreso") |
-| `/coderhub leccion 3-2`, `/coderhub workbook 3-2`, "hagamos el ejercicio de la 3-2" | **Lección** (Steps 1-6) |
+| `/coderhub leccion 3-2`, `/coderhub workbook 3-2`, "hagamos el ejercicio de la 3-2", "terminé la 3-2" | **Lección** (Steps 1-6) |
 | `/coderhub leccion 3-4 listo` | **Cerrar una acción** que quedó pendiente (Step 6b) |
 | `/coderhub workbook resumen` | **Resumen para el mentor** (sección "Resumen") |
 | `/coderhub leccion` sin número | Sugerí la próxima lección (la primera pendiente del orden de abajo) y preguntá si arrancan |
@@ -83,7 +83,9 @@ El cuaderno se guarda siempre, sin pedir OK: es el registro de lo que el cliente
 
 ## Step 5 — Llevar los datos a CoderHub OS (con OK)
 
-Si la ficha tiene **destinos**, armá la propuesta en una tabla y esperá el OK. Nada de esto se escribe sin confirmación:
+Si la ficha tiene **destinos**, mostrá en una lista corta qué vas a cargar y pedí **un solo OK para toda la lección**: *"Esto lo cargo en tu perfil: tu banda (3,200-4,000 USD/mes, mínimo 2,500) y 2 historias para entrevistas. Lo cargo?"* Con un "sí", aplicás todo. Si el cliente quiere sacar algo, lo saca y aplicás el resto. Nada de esto se escribe sin ese OK.
+
+**La tabla con el antes y el después va solo cuando pisás un valor que ya existía** (por ejemplo, la banda provisoria del primer arranque). Ahí sí, una fila por cambio:
 
 | # | Archivo | Cambio | Valor |
 |---|---|---|---|
@@ -92,17 +94,20 @@ Si la ficha tiene **destinos**, armá la propuesta en una tabla y esperá el OK.
 | 3 | `modes/_profile.md` | `## Your Comp Targets` → línea `Target range:` | `3,200-4,000 USD/month (fair–aspirational). Minimum: 2,500 USD/month.` |
 | 4 | `interview-prep/story-bank.md` | historia nueva | `[Debugging] Migración que rompió prod` |
 
-*"Aplico los 4, elegís cuáles, o ninguno?"*
+*"Cambio estos 2 que ya tenías?"*
 
 - Seguí **al pie de la letra** el formato de cada archivo en `references/destinos.md`. Los lectores de esos archivos (scripts y modos) dependen de ese formato.
 - **Nunca pises** un valor que ya existe sin mostrar el antes y el después.
-- Si un archivo de destino no existe todavía (`cv.md`, `config/profile.yml`), no lo inventes desde el workbook: decí que se crea con `/coderhub interview` (o `/coderhub intake` si tiene documentos) y dejá el dato solo en el cuaderno por ahora.
+- Si un archivo de destino no existe todavía (`cv.md`, `config/profile.yml`), no lo inventes desde el workbook: decí que se crea con el primer arranque (`/coderhub`) y dejá el dato solo en el cuaderno por ahora.
 - Las respuestas de tipo B no van a ningún archivo del producto, salvo lo que la ficha diga explícitamente (ej. la carta de la 2-2 a `writing-samples/` como muestra de voz, y solo si el cliente quiere).
 
 ## Step 6 — Cerrar
 
-1. **Qué habilitó:** una línea con lo que ahora funciona mejor, según la ficha. *"Con tu banda cargada, cada oferta se puntúa contra tu rango. Probalo pegando una JD."*
-2. **Próximo paso:** la próxima lección pendiente en el orden de abajo, o el comando que la ficha sugiere.
+1. **Guardá** con `node .agents/skills/coderhub-inicio/scripts/guardar.mjs` (sin preguntar) y decilo en media línea: "Lo subí a tu repo." Si falla, no frenes: decí el motivo en una línea.
+2. **Qué habilitó:** una línea con lo que ahora funciona mejor, según la ficha. *"Con tu banda cargada, cada oferta se puntúa contra tu rango."*
+3. **Un solo próximo paso:**
+   - Si la ficha nombra una herramienta de CoderHub para este tema (`linkedin`, `banner`, `pdf`, `readme-github`, `portafolio`, `contacto`, `scan`, `interview/practice`…), **ofrecé correrla ahora** en una pregunta: *"Querés que armemos tu headline y tu About ahora, con lo que acabamos de definir?"*
+   - Si no, la próxima lección pendiente: *"Tu próximo paso: la 1-2 en Skool. Volvé con 'terminé la 1-2'."*
 
 ### Step 6b — Cerrar una acción pendiente
 
@@ -119,7 +124,7 @@ Con `/coderhub workbook`:
 
 ## Resumen para el mentor
 
-Con `/coderhub workbook resumen`: armá un resumen corto en `output/workbook/{YYYY-MM-DD}_resumen.md` para que el cliente se lo mande a su mentor antes de una 1:1. Los datos del cliente no se suben a GitHub (están en `.gitignore`), así que el mentor solo ve lo que el cliente le comparte.
+Con `/coderhub workbook resumen`: armá un resumen corto en `output/workbook/{YYYY-MM-DD}_resumen.md` para que el cliente se lo mande a su mentor antes de una 1:1. El cuaderno y el perfil se suben a su repo con `/coderhub guardar` (y solos al cerrar cada lección), así que el mentor también los puede ver ahí. El resumen sigue sirviendo: es lo que el mentor lee en dos minutos antes de la sesión. Guardá después de armarlo.
 
 - Progreso (qué lecciones hizo y cuáles faltan).
 - Lo clave de cada lección hecha, en 1-2 líneas (rol objetivo, banda, logros principales, historias que tiene).

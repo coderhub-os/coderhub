@@ -31,7 +31,7 @@ const write = (root, rel, text) => {
 const sesion = (n, tareas, extra = '') => `---
 numero: ${n}
 fecha: 2026-12-0${n + 1}
-fathom: https://fathom.video/calls/${n}
+fathom: https://fathom.video/share/prueba${n}
 semaforo: verde
 tarea:
 ${tareas.map(([id, comando]) => `  - id: ${id}\n    texto: "Tarea ${id}"\n    comando: ${comando ? `"${comando}"` : 'null'}`).join('\n')}
@@ -82,9 +82,12 @@ try {
 
   // ── Push guard ───────────────────────────────────────────────
   eq('progress and system files may be pushed', blockedForPush(['mentoria/avances/x.md', 'VERSION', 'modes/update.md', 'web/src/app/page.tsx']), []);
-  eq('mentor files, user data and unknown files may not',
-    blockedForPush(['mentoria/proxima.md', 'mentoria/sesiones/x.md', 'cv.md', 'config/profile.yml', 'data/applications.md', 'config/portafolio.yml', 'assets/foto.jpg']),
-    ['mentoria/proxima.md', 'mentoria/sesiones/x.md', 'cv.md', 'config/profile.yml', 'data/applications.md', 'config/portafolio.yml', 'assets/foto.jpg']);
+  // D26 (opción a): lo que `/coderhub guardar` permite también pasa el guard.
+  eq('what guardar saves may be pushed too',
+    blockedForPush(['cv.md', 'config/profile.yml', 'data/applications.md', 'data/workbook.md', 'reports/001-acme.md', 'documents/linkedin/perfil.pdf', 'modes/_profile.md']), []);
+  eq('mentor files, secrets, third-party docs and unknown files may not',
+    blockedForPush(['mentoria/proxima.md', 'mentoria/sesiones/x.md', '.env', 'documents/diplomas/titulo.pdf', 'documents/references/carta.pdf', 'data/offers/acme.pdf', 'data/cache/x.json', 'config/portafolio.yml', 'assets/foto.jpg']),
+    ['mentoria/proxima.md', 'mentoria/sesiones/x.md', '.env', 'documents/diplomas/titulo.pdf', 'documents/references/carta.pdf', 'data/offers/acme.pdf', 'data/cache/x.json', 'config/portafolio.yml', 'assets/foto.jpg']);
 
   eq('auth failure', classifyGitError("fatal: could not read Username for 'https://github.com': terminal prompts disabled"), 'sin-auth');
   eq('push race', classifyGitError(' ! [rejected]        HEAD -> main (fetch first)'), 'rechazado');
@@ -160,6 +163,13 @@ try {
   ok('estado pulls and retries the pending push', st.sync?.ok && st.reintento?.ok, JSON.stringify({ sync: st.sync, reintento: st.reintento }));
   eq('no pending tasks left', st.pendientes.map((t) => t.id), []);
   eq('nothing left to publish', st.sinPublicar, 0);
+
+  // D26: a `guardar` commit left unpushed does not block the next push.
+  write(os, 'cv.md', '# CV de prueba\n');
+  g(os, 'add', '-f', 'cv.md');
+  g(os, 'commit', '-qm', 'guardar: datos de mi búsqueda');
+  const rg = publicar(os);
+  ok('a pending guardar commit does not block the push (D26)', rg.ok && rg.archivos?.includes('cv.md'), JSON.stringify(rg));
 
   // A local edit to the mentor's file must never be pushed.
   write(os, 'mentoria/proxima.md', 'editado por el OS\n');

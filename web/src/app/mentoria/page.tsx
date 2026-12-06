@@ -2,7 +2,9 @@
 
 // coderhub (D25): sessions with the mentor, the next one and the tasks. Read
 // from mentoria/ through /api/mentoria. Everything shown here was written by
-// the mentor's assistant: rendered as plain text, links only when https.
+// the mentor's assistant: the summary renders bold, italics and lists only (no
+// links, images or HTML); the recording link only when https.
+import ReactMarkdown from "react-markdown";
 import { useCallback, useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -194,7 +196,17 @@ export default function MentoriaPage() {
                   </a>
                 )}
               </div>
-              {s.resumen && <p className="mt-2 whitespace-pre-line text-sm text-muted">{s.resumen}</p>}
+              {s.resumen && (
+                <div className="mt-2 space-y-2 text-sm text-muted [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:pl-5">
+                  {/* coderhub (D25): contenido no confiable; solo negrita, cursiva, listas y código, sin links, imágenes ni HTML */}
+                  <ReactMarkdown
+                    allowedElements={["p", "strong", "em", "ul", "ol", "li", "code", "br"]}
+                    unwrapDisallowed
+                  >
+                    {s.resumen}
+                  </ReactMarkdown>
+                </div>
+              )}
             </Card>
           );
         })}
