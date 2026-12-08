@@ -561,6 +561,7 @@ export const USER_PATHS = [
   'opencode.json',
   '.claude/settings.json',
   '.claude/hooks/',
+  'mentoria/', // coderhub (D25): canal versionado con la mentora; el updater nunca lo toca
 ];
 
 // Local user layer — a fork's own files, declared OUTSIDE the system layer.

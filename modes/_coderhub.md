@@ -43,6 +43,7 @@ Las respuestas cortas ("sí", "listo, lo guardé en `reports/012-acme.md`") no n
 
 - `/coderhub` sin argumentos corre `coderhub-inicio` (primer arranque o "tu próximo paso"), no el menú.
 - `/coderhub menu` (o "qué comandos hay") muestra el menú de Discovery Mode del router con el título `CoderHub — Centro de comando`, cada comando como `/coderhub X` y cada descripción en español, en una línea.
+- Si existe `mentoria/`, el saludo de mentoría va **adentro** del "próximo paso" de `coderhub-inicio` (no aparte, no antes del menú): la próxima sesión y las tareas que quedan, en una o dos líneas, según la sección "Saludo" de `.agents/skills/coderhub-mentoria/SKILL.md`.
 - Al terminar cualquier tarea, el próximo paso que proponés es **uno solo**, no una lista de opciones.
 
 ## 6. La búsqueda llega en el Módulo 6

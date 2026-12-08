@@ -34,11 +34,14 @@ license: MIT
 | `portafolio` (o `armá mi portafolio`, `actualizá mi portafolio`) | `.agents/skills/coderhub-portafolio/SKILL.md` |
 | `panel` (o `ui`, `abrime el panel`) | `.agents/skills/coderhub-panel/SKILL.md` |
 | `workbook` (o `leccion`, `lección`, `ejercicio`, con o sin número: `leccion 3-2`, `workbook resumen`; también "terminé la 3-2") | `.agents/skills/coderhub-workbook/SKILL.md` |
+| `mentoria` (o `mentoría`, `sesiones`, `tareas`, `próxima sesión`, `hice la tarea`) | `.agents/skills/coderhub-mentoria/SKILL.md` |
 | (vacío: `/coderhub` sin nada), `inicio`, `guardar` | `.agents/skills/coderhub-inicio/SKILL.md` |
 
 **`/coderhub` sin nada ya no muestra el menú (D26):** corre `coderhub-inicio` (primer arranque o "tu próximo paso"). El menú de Discovery Mode se muestra con `/coderhub menu` (o "qué comandos hay"). Un JD o una URL sin sub-comando siguen yendo al auto-pipeline.
 
-En el menú de Discovery Mode, sumá estas 9 líneas antes de la de `update`:
+**Saludo de mentoría (D25 + D26).** Si existe `mentoria/` en `PROJECT_ROOT`, el saludo va **adentro** del "próximo paso" de `coderhub-inicio` (ver ese `SKILL.md`), no aparte. Si no existe `mentoria/`, no digas nada de la mentoría.
+
+En el menú de Discovery Mode, sumá estas 10 líneas antes de la de `update`:
 
 ```
   /coderhub               → Tu próximo paso (dónde estás y qué lección sigue)
@@ -50,6 +53,7 @@ En el menú de Discovery Mode, sumá estas 9 líneas antes de la de `update`:
   /coderhub portafolio    → Armá tu portafolio web (CV online)
   /coderhub panel         → Abrí el panel web de tu búsqueda en el navegador
   /coderhub workbook      → Hacé el ejercicio de una lección de Skool (ej. /coderhub leccion 1-3) y mirá tu progreso
+  /coderhub mentoria      → Mirá tus sesiones con tu mentora, la próxima y las tareas que te quedan
 ```
 <!-- coderhub:end modes -->
 

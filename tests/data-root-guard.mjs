@@ -28,6 +28,7 @@ import { walkTree } from '../lib/walk-tree.mjs';
  * nothing and costs nothing.
  */
 export const GUARDED_PATHS = [
+  'mentoria', // coderhub (D25)
   '.env',
   'cv.md',
   'article-digest.md',

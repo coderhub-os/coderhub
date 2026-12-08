@@ -65,7 +65,7 @@ Con el setup hecho, `/coderhub` sin nada **no** muestra el menú de comandos. Mu
 1. **Progreso:** contá los marcadores `<!-- workbook:X-Y estado:… -->` de `data/workbook.md` (como en `coderhub-workbook` → Progreso). Son 30 lecciones con ejercicio.
 2. **Próxima lección:** la primera del orden de `coderhub-workbook` (1-1 → 8-4) que no está `hecha` y tiene ejercicio. El título sale del encabezado `## X-Y · …` de `coderhub-workbook/references/modulo-{N}.md`. Si hay una `en-curso`, esa va primero.
 3. **Acciones pendientes:** si hay lecciones en `accion-pendiente`, una línea ("Te quedó mandar los mensajes de la 3-4: cuando lo hagas, decime 'listo la 3-4'").
-4. **Mentoría:** si existe `mentoria/proxima.md`, la fecha de la próxima sesión y cuántas tareas le quedan.
+4. **Mentoría:** si existe `mentoria/`, seguí la sección "Saludo" de `.agents/skills/coderhub-mentoria/SKILL.md` (corre `node coderhub-mentoria.mjs estado --json`, que también trae las novedades y reintenta los avances sin subir): la próxima sesión y cuántas tareas quedan, en una o dos líneas, y las `anomalias` si hay. Si la primera tarea pendiente trae `comando`, ese es el próximo paso (en vez de la lección que sigue). Si no existe `mentoria/`, no digas nada de la mentoría.
 5. **Cierre:** "Si no, contame en qué andás (me llegó una oferta, tengo una entrevista…). Todos los comandos: `/coderhub menu`."
 
 Ejemplo:
