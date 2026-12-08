@@ -56,7 +56,7 @@ Corré `node coderhub-mentoria.mjs estado --json` y mostrá:
 1. **TL;DR:** próxima sesión y cuántas tareas quedan.
 2. **Próxima sesión:** fecha y hora en la zona del cliente, o "en pausa" si `estado` es `suspendida`.
 3. **Tareas pendientes:** una por línea, con el comando si tiene (`/coderhub leccion 3-2`). Las hechas, en una línea aparte ("hechas: 2").
-4. **Última sesión:** número, fecha, semáforo y 2 o 3 bullets del resumen, con el link de Fathom.
+4. **Última sesión:** número, fecha y 2 o 3 bullets del resumen, con el link de Fathom.
 5. **Próximo paso:** ofrecé la primera tarea pendiente.
 
 La sesión 0 es el punto de partida (sale de la call de venta): mostrala como "Sesión 0 · punto de partida", no como una 1-1.

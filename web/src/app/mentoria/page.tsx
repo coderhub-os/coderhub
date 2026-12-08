@@ -8,12 +8,11 @@ import ReactMarkdown from "react-markdown";
 import { noMarkdownImages } from "@/lib/markdown-options.mjs";
 import { useCallback, useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, CalendarClock, CheckCircle2, Circle, ExternalLink, GraduationCap, Loader2, RefreshCw } from "lucide-react";
 
 type Tarea = { id: string; texto: string; comando: string | null; sesion?: number | null };
-type Sesion = { archivo: string; numero: number | null; fecha: string | null; fathom: string | null; semaforo: string | null; tareas: Tarea[]; resumen: string };
+type Sesion = { archivo: string; numero: number | null; fecha: string | null; fathom: string | null; tareas: Tarea[]; resumen: string };
 type Proxima = { fecha: string | null; zona: string | null; estado: string | null; sesion: number | null; texto: string };
 type Sync = { ok: boolean; motivo?: string } | null;
 type Mentoria = {
@@ -47,7 +46,6 @@ function formatFecha(fecha: string | null): string {
 }
 
 const safeLink = (url: string | null) => (url && /^https:\/\//.test(url) ? url : null);
-const semaforoTone = (s: string | null) => (s === "verde" ? "good" : s === "amarillo" ? "warn" : s === "rojo" ? "bad" : "muted");
 
 export default function MentoriaPage() {
   const [data, setData] = useState<Mentoria | null>(null);
@@ -190,7 +188,6 @@ export default function MentoriaPage() {
                   {s.numero === 0 ? "Sesión 0 · punto de partida" : `Sesión ${s.numero ?? "?"}`}
                 </h3>
                 <span className="text-xs text-muted">{formatFecha(s.fecha)}</span>
-                {s.semaforo && <Badge tone={semaforoTone(s.semaforo)}>{s.semaforo}</Badge>}
                 {link && (
                   <a href={link} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 text-xs text-brand-text hover:underline">
                     Grabación <ExternalLink className="h-3 w-3" />

@@ -32,7 +32,6 @@ const sesion = (n, tareas, extra = '') => `---
 numero: ${n}
 fecha: 2026-12-0${n + 1}
 fathom: https://fathom.video/share/prueba${n}
-semaforo: verde
 tarea:
 ${tareas.map(([id, comando]) => `  - id: ${id}\n    texto: "Tarea ${id}"\n    comando: ${comando ? `"${comando}"` : 'null'}`).join('\n')}
 ---

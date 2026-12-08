@@ -42,7 +42,7 @@ function printEstado(s) {
   if (p?.estado === 'suspendida') console.log('Próxima sesión: suspendida.');
   else if (p?.fecha) console.log(`Próxima sesión: ${p.fecha}${p.zona ? ` (${p.zona})` : ''}${p.sesion ? `, sesión ${p.sesion}` : ''}.`);
   else console.log('Próxima sesión: sin fecha.');
-  if (s.ultima) console.log(`Última sesión: ${s.ultima.numero ?? '?'} (${s.ultima.fecha ?? 'sin fecha'}), semáforo ${s.ultima.semaforo ?? '—'}.`);
+  if (s.ultima) console.log(`Última sesión: ${s.ultima.numero ?? '?'} (${s.ultima.fecha ?? 'sin fecha'}).`);
   console.log(`Tareas pendientes: ${s.pendientes.length}`);
   for (const t of s.pendientes) console.log(`  - [${t.id}] ${t.texto}${t.comando ? `  → ${t.comando}` : ''}`);
   if (s.sinPublicar) console.log(`Avances sin subir: ${s.sinPublicar}.`);
