@@ -252,7 +252,7 @@ Before presenting an aggregator listing as live, evaluating it or applying, foll
 
 ## CI/CD, Community and Governance
 
-- **Contributing:** changing the repo itself? Read `.github/DIVERGENCIAS.md` and `CONTRIBUTING.md` ("Before Submitting a PR", "Development") before the first edit. Fixes and docs go straight to a PR, unless they change an owner-reviewed path. CI runs `test-all.mjs`.
+- **Contributing:** changing the repo itself? Read `.github/DIVERGENCIAS.md` and `CONTRIBUTING.md` ("Before Submitting a PR", "Guidelines", "Development") before the first edit. Fixes and docs go straight to a PR, unless they change an owner-reviewed path. CI runs `test-all.mjs`.
 - **Governance:** `GOVERNANCE.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` (private vulnerability reporting) and `SUPPORT.md` (help questions).
 
 ## Community asks (one at a time, once each)
