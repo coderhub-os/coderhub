@@ -148,7 +148,7 @@ function runScan({ index, boards = ['job_boards: []'], state = null, args = ['--
   return { result, requests, indexRequests, savedState, receipt, later, pipeline, held, heldAfter, recheck, shareState };
 }
 
-test('index absent: the default (ask) without a terminal sends and stores nothing, and says how to answer once', { skip: 'coderhub (X6): INDEX_DEFAULT is on (D27)' }, () => {
+test('index absent: the default (ask) without a terminal sends and stores nothing, and says how to answer once', () => {
   const { result, indexRequests, receipt, savedState } = runScan({});
   assert.equal(result.status, 0, describeSpawn(result));
   assert.deepEqual(indexRequests, []);
@@ -157,7 +157,7 @@ test('index absent: the default (ask) without a terminal sends and stores nothin
   assert.equal(result.stderr.split('\n').filter((l) => l === INDEX_UNASKED_LINE).length, 1, result.stderr);
 });
 
-test('--index-consent no: the no is saved, its line comes once, and later scans send nothing and say nothing', { skip: 'coderhub (X6): INDEX_DEFAULT is on (D27)' }, () => {
+test('--index-consent no: the no is saved, its line comes once, and later scans send nothing and say nothing', () => {
   const said = runScan({ args: ['--index-consent', 'no'] });
   assert.equal(said.result.status, 0, describeSpawn(said.result));
   assert.deepEqual(said.requests, [], 'saving the answer runs no scan');

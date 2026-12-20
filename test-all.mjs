@@ -63,6 +63,9 @@
  */
 
 
+// coderhub:start index-default (D27): the suite never reaches the live Map (INDEX_DEFAULT is on for clients)
+process.env.CODERHUB_INDEX_DEFAULT ??= 'ask';
+// coderhub:end index-default
 import { execSync, execFileSync, spawn, spawnSync } from 'child_process';
 import { readFileSync, existsSync, readdirSync, mkdtempSync, mkdirSync, writeFileSync, rmSync as _rmSync, statSync, unlinkSync, realpathSync, symlinkSync, copyFileSync, openSync, closeSync } from 'fs';
 

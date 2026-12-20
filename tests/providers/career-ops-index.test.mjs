@@ -419,7 +419,7 @@ test('fetch waits until indexNotBefore before its first request, and not at all 
 
 // ── switch and consent ──────────────────────────────────────────────
 
-test('the default lives in one constant and is ask', { skip: 'coderhub (X6): INDEX_DEFAULT is on (D27)' }, () => {
+test('the default lives in one constant and is ask', () => {
   assert.equal(INDEX_DEFAULT, 'ask');
   assert.deepEqual(resolveIndexSetting({}), { setting: 'ask', explicit: false, warning: null });
   assert.equal(resolveIndexSetting({ index: 'on' }).setting, 'on');
@@ -595,7 +595,7 @@ test('settleIndexUse without a terminal neither asks, sends nor stores', async (
   }
 });
 
-test('settleIndexUse: on/off in the config win over the stored answer, and the default asks once on a terminal', { skip: 'coderhub (X6): INDEX_DEFAULT is on (D27)' }, async () => {
+test('settleIndexUse: on/off in the config win over the stored answer, and the default asks once on a terminal', async () => {
   const root = dataRoot();
   try {
     const never = async () => assert.fail('asked');
