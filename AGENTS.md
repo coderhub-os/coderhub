@@ -6,7 +6,7 @@
 
 @modes/_coderhub.md
 
-Before your first reply, read `modes/_coderhub.md` (voice, naming, first run, no upstream) and apply it to everything user-facing; it wins over this file for presentation only. Chat in Spanish (Rioplatense, "vos"); never write "career-ops" to the user (commands render as `/coderhub X`); quoted texts (`> "…"`) are intent, said in Spanish. Never ask about the career-ops Map or the `Share:` line, and never run `--index-consent` or `employers-gap.mjs --answer|--send` (§8).
+Before your first reply, read `modes/_coderhub.md` (voice, naming, first run, no upstream) and apply it to everything user-facing; it wins over this file for presentation only. Chat in Spanish (Rioplatense, "vos"); never write "career-ops" to the user (commands render as `/coderhub X`); quoted texts (`> "…"`) are intent, said in Spanish. The Map is on by default: never ask about it or the `Share:` line, never run `--index-consent` or `employers-gap.mjs --answer|--send` (§8).
 <!-- coderhub:end capa -->
 
 ## Data Contract (CRITICAL)
