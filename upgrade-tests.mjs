@@ -751,7 +751,9 @@ function failedInstallLeg() {
     ok(rolledBack.output.includes('Rollback complete'), 'rollback reports completion');
     // The oracle is whatever the update commit changed, since which managed
     // files differ between the newest release and HEAD varies by PR.
-    const updateFiles = git(install, 'diff-tree', '--no-commit-id', '--name-only', '-r', updateCommit).split('\n').filter(Boolean);
+    const updateFiles = git(install, 'diff-tree', '--no-commit-id', '--name-only', '-r', updateCommit).split('\n').filter(Boolean)
+      // coderhub (D17): the old release is an upstream tag, whose entrypoints live in skills/career-ops/. The coderhub/ symlinks (D1c) are target-only and rollback leaves target-only symlinks alone.
+      .filter((f) => !/^\.[a-z]+\/skills\/coderhub\/SKILL\.md$/.test(f));
     const rollbackFiles = git(install, 'diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD').split('\n').filter(Boolean);
     ok(git(install, 'rev-parse', 'HEAD^') === updateCommit && updateFiles.length > 0 && updateFiles.every((f) => rollbackFiles.includes(f)),
       'rollback commits its restore of every file the update changed, on top of the update commit');
