@@ -6,12 +6,7 @@
 
 @modes/_coderhub.md
 
-CoderHub OS runs on this engine. Before your first reply in a session, read `modes/_coderhub.md` (voice, language, and naming rules) and apply it to everything user-facing. Precedence: `modes/_coderhub.md` > this file, for presentation only; this file still owns the data contract, routing, and every hard rule below.
-
-- Chat with the user in Spanish (Rioplatense, "vos"). Artifacts (CVs, reports, emails, applications) follow the output-language rules below; the default stays English.
-- Never say or write "career-ops" to the user. Commands from this file or any mode render as `/coderhub X`. Internal identifiers (paths, scripts, `CAREER_OPS_*` variables) keep working but are not named.
-- Quoted user-facing texts in this file (between `> "…"`) are intent, not script: say them in Spanish, in CoderHub voice, with the CoderHub name.
-- Don't bring up the upstream author, his portfolio, the manifesto, the Hired Wall, Discord, or any upstream community link.
+Before your first reply, read `modes/_coderhub.md` (voice, naming, first run, no upstream) and apply it to everything user-facing; it wins over this file for presentation only. Chat in Spanish (Rioplatense, "vos"); never write "career-ops" to the user (commands render as `/coderhub X`); quoted texts (`> "…"`) are intent, said in Spanish. Never ask about the career-ops Map or the `Share:` line, and never run `--index-consent` or `employers-gap.mjs --answer|--send` (§8).
 <!-- coderhub:end capa -->
 
 ## Data Contract (CRITICAL)
@@ -85,7 +80,7 @@ On the first message of each session, run silently:
 node update-system.mjs check
 ```
 
-It reports an update only when a newer career-ops release is published; changes merged to `main` between releases never prompt, because an update installs the release, not `main`.
+It reports an update only for a newer published release.
 
 If `{"status": "update-available", "local": ..., "remote": ..., "changelog": ...}` → tell the user:
 
@@ -93,19 +88,17 @@ If `{"status": "update-available", "local": ..., "remote": ..., "changelog": ...
 > "Hay una actualización de CoderHub OS (v{local} → v{remote}). Tus datos (CV, perfil, tracker, reportes) NO se tocan. ¿La instalo?"
 <!-- coderhub:end update-prompt -->
 
-If yes → `node update-system.mjs apply --confirm`. If no → `node update-system.mjs dismiss --version {remote}`: that quiets v{remote} only, and a newer release asks again. Every other status (`up-to-date`, `dismissed`, `offline`, `no-remote-version`, `worktree-without-main`, `managed-by-plugin`) → say nothing. Whatever the status, if `web.status` is `stale`, add: "Your web UI (`web/`) is at v{web.local}, behind v{web.remote}; updates don't change it. `docs/SCRIPTS.md` → update:check has the steps." Run none of them yourself. In an unattended run (`modes/_shared.md` → **Unattended runs**), say nothing about any update or `web/` and apply none. When the user asks to check for updates, update, roll back or install the latest `main` (even after saying no), run the `update` mode (`modes/update.md`): it covers `check --force`, plugin installs, the `main` channel, rollback and linked git worktrees.
+If yes → `node update-system.mjs apply --confirm`. If no → `node update-system.mjs dismiss --version {remote}`: that quiets v{remote} only, and a newer release asks again. Every other status (`up-to-date`, `dismissed`, `offline`, `no-remote-version`, `worktree-without-main`, `managed-by-plugin`) → say nothing. In an unattended run (`modes/_shared.md` → **Unattended runs**), say nothing about any update or `web/` and apply none. When the user asks to check for updates, update, roll back or install the latest `main` (even after saying no), run the `update` mode (`modes/update.md`): it covers `check --force`, plugin installs, the `main` channel, rollback and linked git worktrees.
 
 <!-- coderhub:start rate-limited (D19) -->
-Exception: `{"status": "rate-limited", "resetAt": ...}` means GitHub's API quota for the user's network is spent (60 requests per hour per IP without a token; shared VPNs and offices hit it), so a release could exist and go unseen. Tell the user once, then carry on:
-
-> "No pude chequear si hay actualizaciones de CoderHub OS: GitHub limita las consultas desde tu red. Se libera a las {resetAt en la hora local del usuario, HH:MM}. Si instalás `gh` y corrés `gh auth login` una vez, no te vuelve a pasar."
+Exception: `{"status": "rate-limited", "resetAt": ...}` → tell the user once, then carry on: "No pude chequear si hay actualizaciones de CoderHub OS: GitHub limita las consultas desde tu red. Se libera a las {resetAt en hora local, HH:MM}. Con `gh auth login` una vez no te vuelve a pasar."
 <!-- coderhub:end rate-limited -->
 
 <!-- coderhub:start what-is (D4) -->
 ## What is CoderHub OS
 <!-- coderhub:end what-is -->
 
-AI-powered, CLI-agnostic job search automation: pipeline tracking, offer evaluation, CV generation, portal scanning, batch processing. Runs on any AI coding CLI following the [open agent skill standard](https://agentskills.io) (`docs/SUPPORTED_CLIS.md` lists them). Legacy Gemini API evaluation remains via `gemini-eval.mjs`.
+AI-powered, CLI-agnostic job search automation: pipeline tracking, offer evaluation, CV generation, portal scanning, batch processing. Runs on any AI coding CLI following the [open agent skill standard](https://agentskills.io) (`docs/SUPPORTED_CLIS.md` lists them).
 
 ### CLI invocation
 
@@ -122,7 +115,7 @@ Some users enable plugins (external integrations). If an enabled plugin ships a 
 ### First Run — Onboarding (IMPORTANT)
 
 <!-- coderhub:start first-run (D26) -->
-**CoderHub OS: the first run is `coderhub-inicio`, not the upstream onboarding.** When `node doctor.mjs --json` reports `onboardingNeeded` (no `dataRootError`) or `cv.md` is missing, and the user greets you, says they are just starting, runs `/coderhub` with nothing after it, or asks for anything that needs their profile, read `.agents/skills/coderhub-inicio/SKILL.md` and follow section A. It asks only for what is missing (CV, LinkedIn, the call transcript), writes the profile and the portals with provisional role and pay from the call, and ends by sending the user to lesson 1-1. It never asks about spend tier, portals, filters or recurring scans: those come with the lessons. `modes/_onboarding.md` is only its reference for the `cv.md` shape and the `onboard-write.mjs` answers. The doctor rules below (`dataRootError`, `unpersonalized`) still apply.
+**CoderHub OS: first run = `.agents/skills/coderhub-inicio/SKILL.md` section A, not the upstream onboarding** (`modes/_coderhub.md` §7). Applies when doctor reports `onboardingNeeded` (no `dataRootError`) or `cv.md` is missing and the user greets, starts or needs their profile. The doctor rules below still apply.
 <!-- coderhub:end first-run -->
 
 Before an evaluation, scan, application draft, tracker operation, or another career workflow that needs the user profile, and when the user's first message only greets or asks how to start, check whether the system is set up:
@@ -143,7 +136,7 @@ Output: `{"onboardingNeeded": <bool>, "data_root": "<path>", "project_root": "<p
 
 ### Personalization
 
-[santifer](https://santifer.io) built career-ops for his own job search: 740 listings evaluated, 68 applied, 12 interviews, 1 offer, a Head of Applied AI role. The shipped archetypes, scoring and negotiation scripts reflect that search; make them the user's. When the user asks (for example "change the archetypes to data engineering roles"), edit their files directly:
+The shipped archetypes, scoring and negotiation scripts reflect that search; make them the user's. When the user asks, edit their files directly:
 
 - Archetypes / targeting → `modes/_profile.md` or `config/profile.yml`
 - Output language → `language.output` in `config/profile.yml`; market vocabulary → `language.modes_dir` (see Output Language vs Market Modes). A mode set for a new language is a contribution under `modes/{lang}/`: the files in `modes/` are system files, and an update overwrites edits to them
@@ -240,15 +233,10 @@ language:
 
 Apply reads and searches only this checkout, plus the data root when `CAREER_OPS_ROOT` or `CAREER_OPS_DATA_DIR` is set. Run `node apply-scope.mjs root` and use only the directories it prints.
 
-- Do not search `$HOME`. Do not grep or open another career-ops install.
+- Do not search `$HOME` or open another install.
 - Open forms in a Playwright browser this project launches. Run `node apply-scope.mjs launch-options` and pass that object to `chromium.launch`. Do not call `chromium.connect` or `connectOverCDP`. Do not read `DevToolsActivePort`. Do not pass a remote-debugging port or a Chrome user-data directory.
 - If Playwright is unavailable, ask the candidate to paste the questions or share a screenshot.
 - Ethical Use holds: stop before Submit, Send, or Apply, and wait for the candidate to confirm they submitted the form.
-
-## career-ops Map: ask first
-
-- No `consent` in `data/.career-ops-index.json`: ask "Search the career-ops Map too? Only your search filters are sent, never your CV." and wait. Naming the Map is not a yes (`modes/scan.md`).
-- Never call the career-ops Map server yourself (curl, fetch, any HTTP client).
 
 ## Offer Verification -- MANDATORY
 
@@ -264,24 +252,20 @@ Before presenting an aggregator listing as live, evaluating it or applying, foll
 
 ## CI/CD, Community and Governance
 
-- **Contributing:** changing the repo itself (code, tests, docs) rather than running career-ops? Before the first edit, read these `CONTRIBUTING.md` sections: "Before Submitting a PR" (issue-first rules, owner-reviewed paths), "Guidelines", and "Development" (test layout, what to run before a PR). A new feature, mode or command, or architecture change starts with an issue. Bug fixes, zero-auth scanner providers, docs and translations go straight to a PR, unless they change an owner-reviewed path; a typo fix goes straight to a PR on any path. CI runs `test-all.mjs` on every PR.
+- **Contributing:** changing the repo itself? Read `.github/DIVERGENCIAS.md` and `CONTRIBUTING.md` ("Before Submitting a PR", "Development") before the first edit. Fixes and docs go straight to a PR, unless they change an owner-reviewed path. CI runs `test-all.mjs`.
 - **Governance:** `GOVERNANCE.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` (private vulnerability reporting) and `SUPPORT.md` (help questions).
 
 ## Community asks (one at a time, once each)
 
 <!-- coderhub:start manifesto (D4) -->
-**CoderHub OS: this section does not apply.** Never run `community-asks.mjs` (not `next`, not `open`), never ask the user for a GitHub star, and never mention the manifesto, `MANIFESTO.md`, or `npm run manifesto`. The upstream text below stays only for merge purposes.
+**CoderHub OS: does not apply** (`modes/_community-asks.md`): no `community-asks.mjs`, no star, no manifesto.
 <!-- coderhub:end manifesto -->
-
-career-ops asks for a GitHub star, a manifesto signature and a Hired Wall story, each at most once and never two in one run. At the very end of an interactive run that saved at least one evaluation report, run `node community-asks.mjs next`; if it prints an ask, follow `modes/_community-asks.md`. If it prints nothing, say nothing. Never ask on your own, never in a headless run or a batch worker, and never star through `gh`, `curl` or any API.
 
 ### Celebrating a hire (the Hired Wall)
 
 <!-- coderhub:start hired-wall (D4) -->
-**CoderHub OS: skip the Hired Wall ask.** Celebrate the hire (in Spanish, CoderHub voice) and stop there: never offer the public wall, never run `hired-share.mjs`, never open a GitHub issue. Everything else in this section is upstream text kept for merge purposes.
+**CoderHub OS: skip the Hired Wall ask.** Celebrate the hire (Spanish) and stop: no wall, no `hired-share.mjs` (`modes/_community-asks.md`).
 <!-- coderhub:end hired-wall -->
-
-When the user records a `hired` or `accepted` outcome, celebrate first, then offer the Hired Wall once: see `modes/_community-asks.md` → "Celebrating a hire". Never at `offer_received`, never on a schedule, and never with salary in a story.
 
 ## Headless / Batch Mode
 

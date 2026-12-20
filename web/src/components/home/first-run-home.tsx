@@ -27,7 +27,7 @@ export function FirstRunHome() {
             <span className="text-faint">//</span> {t("local-first · your machine")}
           </p>
           <h1 className={`${instrumentSerif.className} mt-3 text-4xl leading-[1.05] text-landing md:text-5xl`}>
-            {t("Drop your CV. See who's hiring you in 60 seconds.")}
+            {rich(t("Drop your CV. See who's hiring you in <b>60 seconds.</b>"), { b: (c) => <em>{c}</em> })}{/* coderhub (D22) */}
           </h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
             {rich(

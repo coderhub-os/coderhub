@@ -324,7 +324,7 @@ test("the version is read from the npm package the binary links to", { skip: !PO
 
 test("an older Gemini is refused with an upgrade message", { skip: !POSIX && "symlinked npm layout" }, (t) => {
   const { bin } = geminiStandIn(t, { version: "0.34.0" });
-  assert.throws(() => assertGeminiVersionSupported(bin), /Gemini CLI 0\.34\.0 is too old for career-ops, which needs Gemini CLI 0\.35\.0/);
+  assert.throws(() => assertGeminiVersionSupported(bin), /Gemini CLI 0\.34\.0 is too old for CoderHub OS, which needs Gemini CLI 0\.35\.0/);
 });
 
 test("a binary outside any package falls back to `gemini --version`", { skip: !POSIX && "shebang script" }, (t) => {
@@ -459,7 +459,7 @@ test("the worker's sandbox is pinned: off unless Seatbelt with a built-in profil
   }
   assert.throws(() => decide({ GEMINI_SANDBOX: "sandbox-exec", SEATBELT_PROFILE: "my-custom" }), /not one of Gemini CLI's built-in Seatbelt profiles/);
   for (const value of ["docker", "podman", "runsc", "lxc", "windows-native", "true", "1"]) {
-    assert.throws(() => decide({ GEMINI_SANDBOX: value }), /career-ops runs Gemini workers only without a sandbox/, value);
+    assert.throws(() => decide({ GEMINI_SANDBOX: value }), /CoderHub OS runs Gemini workers only without a sandbox/, value);
   }
   assert.throws(() => decide({ GEMINI_SANDBOX: "sandbox-exec" }, "linux"), /only without a sandbox/);
   assert.throws(() => decide({ GEMINI_SANDBOX: "sandbox-exec" }, "win32"), /only without a sandbox/);

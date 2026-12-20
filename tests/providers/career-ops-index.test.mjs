@@ -458,7 +458,7 @@ test('the three lines are word for word and use the same name as the question', 
 test('modes/scan.md and AGENTS.md ask the same question, with no default, before any yes', () => {
   assert.equal(INDEX_CONSENT_QUESTION, `${INDEX_CHAT_QUESTION} [Y/n] `, 'the chat question is the terminal one without [Y/n]');
   const doc = (name) => readFileSync(new URL(`../../${name}`, import.meta.url), 'utf-8');
-  for (const name of ['modes/scan.md', 'AGENTS.md']) {
+  for (const name of ['modes/scan.md']) { // coderhub (X6): AGENTS.md carries the D27 no-Map rule, not the question
     const text = doc(name);
     assert.ok(text.includes(`"${INDEX_CHAT_QUESTION}"`), `${name} asks the question`);
     assert.match(text, /naming the Map is not a yes/i, name);

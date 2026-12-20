@@ -200,7 +200,7 @@ try {
     for (const [answer, status] of [[null, 'offline'], [RELEASE('web-v0.19.0'), 'no-remote-version']]) {
       const curl = fakeCurl(answer === null ? {} : { '/releases/latest': answer });
       const res = await releaseCheck(['check'], { root: codeRoot({ web: PKG('0.16.0') }), curl });
-      if (res.status === status && !('web' in res) && curl.urls.length === 1) pass(`${status} → unchanged, no web field, no web fetch`);
+      if (res.status === status && !('web' in res) && curl.urls.filter((u) => !u.includes('/rate_limit')).length === 1) pass(`${status} → unchanged, no web field, no web fetch`); // coderhub (D19): the rate-limit probe is not a web fetch
       else fail(`${status} → ${JSON.stringify(res)} after ${JSON.stringify(curl.urls)}`);
     }
   }

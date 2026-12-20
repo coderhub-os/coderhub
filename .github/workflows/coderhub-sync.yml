@@ -41,6 +41,9 @@ env:
 
 jobs:
   sync:
+    # coderhub (A4): the workflow is off (see DIVERGENCIAS A4). This conjunct keeps it inert even if it is
+    # ever switched back on in this repo; upstream's workflow-upstream-guard test requires it.
+    if: github.repository == 'career-ops-hq/career-ops'
     runs-on: ubuntu-latest
     steps:
       - name: App token

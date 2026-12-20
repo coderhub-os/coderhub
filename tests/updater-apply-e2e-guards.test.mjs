@@ -160,9 +160,12 @@ cp.execSync = function (command) {
     CO_TEST_MOCK_LOG: mockLog,
     CO_TEST_REF_SHA_FILE: refShaFile,
     NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --require ${JSON.stringify(preload.replace(/\\/g, '/'))}`.trim(),
-    GIT_CONFIG_COUNT: '2',
+    GIT_CONFIG_COUNT: '3', // coderhub (D17)
     GIT_CONFIG_KEY_1: `url.${bare}.insteadOf`,
     GIT_CONFIG_VALUE_1: CANON,
+    // coderhub (D17): the updater fetches from coderhub-os/coderhub (D1), so that URL goes to the local bare too.
+    GIT_CONFIG_KEY_2: `url.${bare}.insteadOf`,
+    GIT_CONFIG_VALUE_2: 'https://github.com/coderhub-os/coderhub.git',
   };
   const run = (cwd, args, extraEnv = {}) => spawnSync(process.execPath, ['update-system.mjs', ...args], { cwd, env: { ...env, ...extraEnv }, encoding: 'utf-8', timeout: 120000 });
   const apply = (cwd, extraEnv) => run(cwd, ['apply', '--confirm', '--channel', 'main'], extraEnv);

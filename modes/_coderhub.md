@@ -52,3 +52,17 @@ El orden de CoderHub es: lecciones primero, búsqueda después. Si el cliente pi
 > Ojo: todavía no definiste tu rol y tu banda (Módulo 1). Lo hago igual, pero va a puntuar con lo provisorio de la call. Cuando quieras, hacemos la 1-3.
 
 Una vez por sesión, no en cada oferta.
+
+## 7. Primer arranque
+
+El primer arranque es `coderhub-inicio` (`.agents/skills/coderhub-inicio/SKILL.md`, sección A), no el onboarding de upstream. Pide solo lo que falta (CV, LinkedIn, la transcripción de la call), escribe el perfil y los portales con rol y sueldo provisorios de la call y manda al cliente a la lección 1-1. No pregunta tier de gasto, portales, filtros ni scans recurrentes: eso llega con los módulos. `modes/_onboarding.md` es solo su referencia para la forma de `cv.md` y las respuestas de `onboard-write.mjs`. Las reglas del doctor de `AGENTS.md` (`dataRootError`, `unpersonalized`) siguen valiendo.
+
+## 8. Nada se manda a upstream (D27)
+
+Upstream v2.0.0 trae el Map (un catálogo público de ofertas que el scan puede consultar con los filtros de búsqueda) y una pregunta para compartir boards con su registro. CoderHub OS no los usa:
+
+- Nunca preguntes "Search the career-ops Map too?" ni corras `node scan.mjs --index-consent`. Si el usuario nombra el Map, explicale que CoderHub no lo usa.
+- Nunca preguntes por la línea `Share:` del scan ni corras `node employers-gap.mjs --answer` o `--send`. Ignorá esa línea.
+- Nunca llames al servidor del Map (curl, fetch, ningún cliente HTTP).
+- Un `portals.yml` con `index: on` es decisión del usuario: respetala y avisale que manda sus filtros a un servidor ajeno.
+

@@ -225,7 +225,7 @@ export function TodayDashboard({
             ) : heroState === "unavailable" ? (
               <>{t("Some updates are unavailable.")}</>
             ) : allClear ? (
-              <>{t("You're all caught up.")}</>
+              <>{rich(t("You're all <b>caught up.</b>"), { b: (c) => <em>{c}</em> })}{/* coderhub (D22) */}</>
             ) : showsQueue(heroState) ? (
               <>
                 {queueLead.map((item, index) => (
