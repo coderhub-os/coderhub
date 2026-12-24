@@ -1841,8 +1841,7 @@ async function main() {
     } else {
       console.log(`Result: All checks passed${warnNote}. You're ready to go! Open your AI CLI in this folder (${CLI_NAMES}) to start.`);
     }
-    console.log('');
-    console.log('Join the community: https://discord.gg/8pRpHETxa4');
+    // coderhub (D28): no upstream community link
     process.exit(0);
   }
 }

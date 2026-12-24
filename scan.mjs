@@ -7306,7 +7306,7 @@ async function main() {
   registerRunFailureSnapshot(null);
 
   console.log(`\n${pipelineRunHint()}`);
-  console.log('→ Share results and get help: https://discord.gg/8pRpHETxa4');
+  // coderhub (D28): no upstream community link
   if (shareLine) console.log(`\n${shareLine}`);
 
   if (jsonMode) {
