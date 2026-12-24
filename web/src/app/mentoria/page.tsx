@@ -185,7 +185,7 @@ export default function MentoriaPage() {
             <Card key={s.archivo} className="p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-medium text-foreground">
-                  {s.venta ? "Punto de partida" : "Sesión"}
+                  {`Sesión ${s.numero ?? "?"}${s.venta ? " · punto de partida" : ""}`}
                 </h3>
                 <span className="text-xs text-muted">{formatFecha(s.fecha)}</span>
                 {link && (
