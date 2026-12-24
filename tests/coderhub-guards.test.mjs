@@ -125,7 +125,7 @@ else pass('the web UI icon is the CoderHub isotipo');
 // `.career-ops-web`, `CAREER_OPS_*`), the upstream repo constant of the
 // unrendered Report a bug pill, and the OS scheduler ids, which the
 // install/uninstall scripts in web/scripts must match byte for byte.
-const WEB_ID = /\.career-ops-web|CAREER_OPS_|career-ops[:.][a-z]|career-ops-[a-z]|@\/lib\/career-ops"|"\.\/career-ops"|career-ops recurring scan|io\.career-ops\.scheduled-scan|"career-ops web"|"career-ops-hq\/career-ops"/g;
+const WEB_ID = /\.career-ops-web|CAREER_OPS_|career-ops[:.][a-z]|career-ops-[a-z]|career-ops-\(\?:|@\/lib\/career-ops"|"\.\/career-ops"|career-ops recurring scan|io\.career-ops\.scheduled-scan|"career-ops web"|"career-ops-hq\/career-ops"/g;
 const webLeaks = [];
 for (const file of listTree(join(ROOT, 'web', 'src'), { match: /\.(tsx?|mjs)$/ })) {
   if (/\.test\./.test(file)) continue;
