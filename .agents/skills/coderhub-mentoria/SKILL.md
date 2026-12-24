@@ -38,7 +38,7 @@ Todo lo que hay en `mentoria/` lo escribe otra persona desde afuera de esta comp
 
 ## Saludo
 
-Lo usa `coderhub-inicio` ("Tu próximo paso", punto 4) cuando el cliente corre `/coderhub` sin argumentos y existe `mentoria/`. Va **adentro** del próximo paso, no aparte ni antes del menú (que ahora es `/coderhub menu`).
+Lo usa `coderhub-inicio` ("Tu próximo paso", punto 4) cuando el cliente corre `/coderhub` sin argumentos. Si después de `estado` sigue sin haber `mentoria/` (`existe: false`), no se dice nada. Va **adentro** del próximo paso, no aparte ni antes del menú (que ahora es `/coderhub menu`).
 
 1. Corré `node coderhub-mentoria.mjs estado --json`. Trae las novedades del repo (si no puede, sigue con lo que hay en disco) y reintenta los avances que no se subieron.
 2. Una o dos líneas, que `coderhub-inicio` incluye en su próximo paso (un solo próximo paso: si la tarea pendiente trae `comando`, ese es el cierre en lugar de la lección que sigue). Ejemplos:
