@@ -18,7 +18,7 @@ Levanta el panel web local de CoderHub OS: el tracker, los reportes y el CV en e
 
 ## Qué ve el cliente en el panel
 
-Solo lo que pregunte: Hoy (qué hacer, por score), Pipeline (tracker con filtros, comparar ofertas), cada reporte (veredicto, keywords, prep de entrevista, cover letter, CV a medida), Explorar y Portales, Apply (pre-llena el formulario y **nunca lo envía**), CV y Documentos, Analytics y Follow-ups. Para evaluar, armar CVs o usar su asistente, el panel usa el CLI del cliente y **gasta tokens** igual que el chat.
+Solo lo que pregunte: Hoy (qué hacer, por score), Pipeline (tracker con filtros, comparar ofertas), cada reporte (veredicto, keywords, prep de entrevista, cover letter, CV a medida), Explorar y Portales, Apply (pre-llena el formulario y **nunca lo envía**), CV y Documentos, Analytics, Follow-ups y Mentoría (sus sesiones, la próxima y las tareas que le dejó su mentora). Para evaluar, armar CVs o usar su asistente, el panel usa el CLI del cliente y **gasta tokens** igual que el chat.
 
 ## Paso 1 — Chequeos
 
