@@ -54,7 +54,8 @@ try {
   write(a, 'mentoria/proxima.md', '---\nfecha: 2026-12-15T10:00:00-03:00\nzona: America/Argentina/Buenos_Aires\nsesion: 3\nmentor: Mentora\ntareas_pendientes: [s01-t1, s01-t2, s02-t1]\n---\n');
   write(a, 'mentoria/avances/2026-12-04-s01-t2.md', '---\nsesion: 1\ntarea: s01-t2\nhecha: 2026-12-04\nevidencia: ok\n---\n');
   let s = readMentoria(a);
-  eq('sessions sorted by number, session 0 first', s.sesiones.map((x) => x.numero), [0, 1, 2]);
+  eq('sessions sorted by date', s.sesiones.map((x) => x.numero), [0, 1, 2]);
+  eq('only the sales call is flagged', s.sesiones.map((x) => x.venta), [true, false, false]);
   eq('last session', s.ultima.numero, 2);
   eq('dates stay text', [s.sesiones[1].fecha, s.proxima.fecha], ['2026-12-02', '2026-12-15T10:00:00-03:00']);
   eq('pending = proxima list minus progress', s.pendientes.map((t) => t.id), ['s01-t1', 's02-t1']);
@@ -71,6 +72,12 @@ try {
   eq('suspended next session', [s.proxima.estado, s.proxima.fecha], ['suspendida', null]);
   eq('without a list, pending = last session tasks minus progress', s.pendientes.map((t) => t.id), ['s02-t1', 's02-t2']);
 
+  const porFecha = join(tmp, 'por-fecha');
+  write(porFecha, 'mentoria/sesiones/2026-12-08-sesion.md', '---\nfecha: 2026-12-08\ntarea:\n  - id: 2026-12-08-t1\n    texto: x\n---\n');
+  write(porFecha, 'mentoria/sesiones/2026-12-01-sesion.md', '---\nfecha: 2026-12-01\ntipo: venta\n---\n');
+  const f = readMentoria(porFecha);
+  eq('unnumbered sessions sort by date', f.sesiones.map((x) => [x.fecha, x.venta]), [['2026-12-01', true], ['2026-12-08', false]]);
+  eq('an unnumbered task knows its session date', f.pendientes[0].sesion, '2026-12-08');
   write(a, 'mentoria/sesiones/2026-12-09-rota.md', '---\nnumero: [\n---\n');
   s = readMentoria(a);
   ok('a malformed file is reported, not thrown', s.errores.some((e) => e.archivo.endsWith('rota.md')));
