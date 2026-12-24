@@ -40,9 +40,9 @@ function printEstado(s) {
   if (s.reintento && !s.reintento.ok) console.log(`Aviso: hay avances sin subir: ${motivo(s.reintento)}.`);
   const p = s.proxima;
   if (p?.estado === 'suspendida') console.log('Próxima sesión: suspendida.');
-  else if (p?.fecha) console.log(`Próxima sesión: ${p.fecha}${p.zona ? ` (${p.zona})` : ''}.`);
+  else if (p?.fecha) console.log(`Próxima sesión: ${p.fecha}${p.zona ? ` (${p.zona})` : ''}${p.sesion ? `, sesión ${p.sesion}` : ''}.`);
   else console.log('Próxima sesión: sin fecha.');
-  if (s.ultima) console.log(`Última sesión: ${s.ultima.fecha ?? 'sin fecha'}${s.ultima.venta ? ' (punto de partida)' : ''}.`);
+  if (s.ultima) console.log(`Última sesión: ${s.ultima.numero ?? '?'} (${s.ultima.fecha ?? 'sin fecha'}).`);
   console.log(`Tareas pendientes: ${s.pendientes.length}`);
   for (const t of s.pendientes) console.log(`  - [${t.id}] ${t.texto}${t.comando ? `  → ${t.comando}` : ''}`);
   if (s.sinPublicar) console.log(`Avances sin subir: ${s.sinPublicar}.`);
