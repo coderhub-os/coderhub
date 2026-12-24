@@ -278,3 +278,9 @@ if (ghRepoOverrides.length > 0) fail(`${SYNC_WF} sets GH_REPO to something other
 else if (untargeted.length > 0) fail(`${SYNC_WF} has gh issue/pr calls with no target repo (A4), e.g. line ${untargeted[0][0]}`);
 else if (!/\bgh\s+(issue|pr)\b/.test(syncWf)) fail(`${SYNC_WF}: no gh issue/pr calls found; update this guard (A4)`);
 else pass(`${SYNC_WF}: every gh issue/pr call targets the fork`);
+
+// 7. D28 — no upstream community link in what the client's commands print.
+for (const file of ['doctor.mjs', 'scan.mjs']) {
+  if (/discord\.gg/i.test(read(file))) fail(`${file}: prints the upstream Discord link (D28)`);
+  else pass(`${file}: no upstream community link`);
+}
