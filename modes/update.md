@@ -20,7 +20,7 @@ Run `node update-system.mjs check --force --channel "$UPDATE_CHANNEL"` and parse
 - If `worktree-without-main`: Tell the user:
   > "This is a linked git worktree on branch '{worktree_branch}', and no checkout has 'main' checked out, so there is no main checkout to update. Check out main in your main checkout and re-run, or set CAREER_OPS_UPDATE_IN_WORKTREE=1 to update this worktree's branch instead."
   (If the JSON carries a `detail` field, show it verbatim). Stop the workflow here — do not proceed with preview, baseline, or apply against this worktree.
-- If `update-available`: Continue to Step 2.
+- If `update-available`: Continue to Step 2. When `web.status` is `stale`, tell the user that the update leaves `web/` at v{web.local}, behind the v{web.remote} that {web.ref} ships, and that `docs/SCRIPTS.md` → **update:check** has the manual steps.
 
 ### Target Checkout Resolution
 
@@ -158,7 +158,8 @@ If no:
 
 If the user says "rollback" or runs `/coderhub update rollback`:
 1. Run `node update-system.mjs rollback`
-2. Show what was restored.
+2. If it refuses because system files it would overwrite have uncommitted changes, show the files it names and ask the user whether to commit or stash them first, or to roll back anyway. Only on an explicit "roll back anyway", run `node update-system.mjs rollback --force`, and tell the user the directory it printed, where it saved a copy of each of those files.
+3. Show what was restored.
 
 ## Rules
 
