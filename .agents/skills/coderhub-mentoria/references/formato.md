@@ -4,7 +4,7 @@
 
 | Archivo | Lo escribe | Cuándo |
 |---|---|---|
-| `mentoria/sesiones/AAAA-MM-DD-sesion-NN.md` | El asistente de la mentora | Después de cada 1-1. La sesión 0 es el resumen de la call de venta |
+| `mentoria/sesiones/AAAA-MM-DD-sesion.md` (si hay dos el mismo día, `-sesion-2.md`) | El asistente de la mentora | Después de cada 1-1 y de cada call de venta |
 | `mentoria/proxima.md` | El asistente de la mentora | Cada vez que cambia la próxima sesión o las tareas pendientes |
 | `mentoria/avances/AAAA-MM-DD-{id}.md` | CoderHub OS (`coderhub-mentoria.mjs hecha`) | Cuando el cliente termina una tarea |
 
@@ -14,19 +14,19 @@ Todo va en UTF-8, con front matter YAML entre `---`. Las fechas van como texto: 
 
 ```markdown
 ---
-numero: 5
-fecha: 2026-12-08
+fecha: 2026-12-08          # las sesiones se ordenan por fecha; no se numeran
+tipo: mentoria             # venta = call de venta (se muestra como "Punto de partida")
 fathom: https://fathom.video/share/AbC123xyz   # el link de COMPARTIR (fathom.video/share/…); el de /calls/ pide cuenta de Fathom y el cliente no entra
 tarea:
-  - id: s05-t1           # único en todo el repo: letras, números, punto, guion
+  - id: 2026-12-08-t1           # único en todo el repo: letras, números, punto, guion
     texto: "Hacer los ejercicios de la lección 3-2"
     comando: "/coderhub leccion 3-2"   # o null si no es un comando de CoderHub OS
-  - id: s05-t2
+  - id: 2026-12-08-t2
     texto: "Mandar 5 mensajes a recruiters"
     comando: null
 ---
 
-# Sesión 5 · Título corto
+# Título corto
 
 Resumen en prosa o bullets: qué vimos, qué decidimos.
 ```
@@ -38,9 +38,8 @@ Resumen en prosa o bullets: qué vimos, qué decidimos.
 fecha: 2026-12-15T10:00:00-03:00   # null si no hay fecha
 zona: America/Argentina/Buenos_Aires
 estado: activa                     # activa | suspendida
-sesion: 6
 mentor: Nombre                     # opcional, para el saludo
-tareas_pendientes: [s05-t1, s05-t2]
+tareas_pendientes: [2026-12-08-t1, 2026-12-08-t2]
 ---
 
 Texto libre opcional.
@@ -52,8 +51,8 @@ Si falta `tareas_pendientes`, CoderHub OS toma las tareas de la última sesión.
 
 ```markdown
 ---
-sesion: 5
-tarea: s05-t1
+sesion: 2026-12-08
+tarea: 2026-12-08-t1
 hecha: 2026-12-10
 evidencia: "lección 3-2 en data/workbook.md"
 ---

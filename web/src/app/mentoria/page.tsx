@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { AlertTriangle, CalendarClock, CheckCircle2, Circle, ExternalLink, GraduationCap, Loader2, RefreshCw } from "lucide-react";
 
 type Tarea = { id: string; texto: string; comando: string | null; sesion?: number | null };
-type Sesion = { archivo: string; numero: number | null; fecha: string | null; fathom: string | null; tareas: Tarea[]; resumen: string };
+type Sesion = { archivo: string; numero: number | null; venta?: boolean; fecha: string | null; fathom: string | null; tareas: Tarea[]; resumen: string };
 type Proxima = { fecha: string | null; zona: string | null; estado: string | null; sesion: number | null; texto: string };
 type Sync = { ok: boolean; motivo?: string } | null;
 type Mentoria = {
@@ -185,7 +185,7 @@ export default function MentoriaPage() {
             <Card key={s.archivo} className="p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-medium text-foreground">
-                  {s.numero === 0 ? "Sesión 0 · punto de partida" : `Sesión ${s.numero ?? "?"}`}
+                  {s.venta ? "Punto de partida" : "Sesión"}
                 </h3>
                 <span className="text-xs text-muted">{formatFecha(s.fecha)}</span>
                 {link && (

@@ -33,6 +33,8 @@ import { parseOutputName, slugFromReport } from './lib/output-names.mjs';
 
 // Agent working files that are not deliverables live in this one subdirectory.
 const ALLOWED_SUBDIR = 'diagnostics';
+// coderhub (D29): folders the CoderHub skills write their deliverables into.
+const CODERHUB_SUBDIRS = new Set(['github', 'linkedin', 'portafolio', 'workbook']);
 // The single named exception: scan outputs of github-evidence.mjs. Both it and
 // evidence-freshness.mjs find the newest scan by directory + this filename shape,
 // so it must not be renamed or moved. Exact shape only; near-misses are judged normally.
@@ -95,7 +97,7 @@ export function checkOutputNames(outputDir, reportsDir) {
   for (const entry of readdirSync(outputDir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
     const file = entry.name;
     if (entry.isDirectory()) {
-      if (file !== ALLOWED_SUBDIR) {
+      if (file !== ALLOWED_SUBDIR && !CODERHUB_SUBDIRS.has(file)) { // coderhub (D29)
         findings.push({
           file,
           code: 'unexpected-subdir',
