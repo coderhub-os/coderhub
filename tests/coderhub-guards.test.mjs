@@ -77,7 +77,7 @@ for (const dir of coderhubSkills) {
 {
   if (userPaths.includes('mentoria/')) pass('mentoria/ is in USER_PATHS (D25)');
   else fail('mentoria/ left USER_PATHS (D25): apply could overwrite the mentor files');
-  for (const f of ['coderhub-mentoria.mjs', 'lib/coderhub-mentoria.mjs']) {
+  for (const f of ['coderhub-mentoria.mjs', 'lib/coderhub-mentoria.mjs', 'lib/coderhub-metas.mjs']) {
     if (systemPaths.includes(f)) pass(`${f} is shipped by SYSTEM_PATHS (D25)`);
     else fail(`${f} is not in SYSTEM_PATHS (D25): clients would never get it`);
   }
