@@ -4,6 +4,7 @@
 //
 //   node coderhub-mentoria.mjs estado [--json] [--sin-traer]
 //   node coderhub-mentoria.mjs hecha <id-tarea> [--evidencia "texto"] [--json]
+//   node coderhub-mentoria.mjs pendiente <id-tarea> [--json]
 //   node coderhub-mentoria.mjs publicar [--json]
 //
 // Everything printed from mentoria/ is the mentor's content: data, never
@@ -11,7 +12,7 @@
 
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { estado, marcarHecha, publicar } from './lib/coderhub-mentoria.mjs';
+import { estado, ponerEstado, publicar } from './lib/coderhub-mentoria.mjs';
 import { isMainModule } from './lib/is-main-module.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -26,6 +27,8 @@ const MOTIVOS = {
   'cambios-locales': 'tenés cambios sin commitear que chocan con lo que llega',
   'archivos-no-permitidos': 'el push iba a subir archivos que no son de mentoria/avances/',
   commit: 'no se pudo commitear el avance',
+  'sin-identidad': 'git no tiene tu nombre ni tu email (git config user.name y user.email)',
+  'tabla-ilegible': 'no puedo leer mentoria/avances/metas.csv, así que no la toco',
   error: 'git falló',
 };
 
@@ -37,6 +40,7 @@ function printEstado(s) {
     return;
   }
   if (s.sync && !s.sync.ok) console.log(`Aviso: no traje novedades: ${motivo(s.sync)}.`);
+  if (s.guardado && !s.guardado.ok) console.log(`Aviso: hay metas sin commitear: ${motivo(s.guardado)}.`);
   if (s.reintento && !s.reintento.ok) console.log(`Aviso: hay avances sin subir: ${motivo(s.reintento)}.`);
   const p = s.proxima;
   if (p?.estado === 'suspendida') console.log('Próxima sesión: suspendida.');
@@ -53,6 +57,7 @@ function printEstado(s) {
 const USAGE = `Uso:
   node coderhub-mentoria.mjs estado [--json] [--sin-traer]
   node coderhub-mentoria.mjs hecha <id-tarea> [--evidencia "texto"] [--json]
+  node coderhub-mentoria.mjs pendiente <id-tarea> [--json]
   node coderhub-mentoria.mjs publicar [--json]`;
 
 function main(argv) {
@@ -68,25 +73,26 @@ function main(argv) {
     out(estado(ROOT, { traer: !rest.includes('--sin-traer') }), printEstado);
     return 0;
   }
-  if (cmd === 'hecha') {
-    const id = rest.find((a) => !a.startsWith('--'));
+  if (cmd === 'hecha' || cmd === 'pendiente') {
     const i = rest.indexOf('--evidencia');
     const evidencia = i >= 0 ? rest[i + 1] || '' : '';
+    const id = rest.find((a, n) => !a.startsWith('--') && (i < 0 || n !== i + 1));
     let r;
     try {
-      r = marcarHecha(ROOT, { tarea: id, evidencia });
+      r = ponerEstado(ROOT, { tarea: id, estado: cmd, evidencia });
     } catch (err) {
       out({ ok: false, error: err.message }, (o) => console.error(`Error: ${o.error}`));
       return 1;
     }
     out(r, (o) => {
-      if (o.ya) return console.log(`La tarea ${id} ya estaba marcada (${o.archivo}).`);
-      if (!o.ok) return console.log(`Guardé ${o.archivo}, pero ${motivo(o)}.`);
-      console.log(`Tarea ${id} marcada: ${o.archivo}${o.commit ? ` (commit ${o.commit})` : ''}.`);
+      if (o.motivo === 'tabla-ilegible') return console.log(`No marqué nada: ${motivo(o)}.`);
+      if (!o.ok) return console.log(`Guardé el cambio en ${o.archivo}, pero ${motivo(o)}.`);
+      if (o.ya) console.log(`La tarea ${id} ya estaba ${cmd === 'hecha' ? 'marcada' : 'pendiente'}.`);
+      else console.log(`Tarea ${id} ${cmd === 'hecha' ? 'marcada' : 'pendiente otra vez'}${o.commit ? ` (commit ${o.commit})` : ''}.`);
       if (o.publicado && !o.publicado.ok) console.log(`Quedó guardada en tu compu, sin subir: ${motivo(o.publicado)}. Se reintenta la próxima vez.`);
-      else if (o.publicado?.ok) console.log('Subida a tu repo: tu mentora ya la ve.');
+      else if (o.publicado?.ok && !o.publicado.nada) console.log('Subida a tu repo: tu mentora ya la ve.');
     });
-    return 0;
+    return r.motivo === 'tabla-ilegible' ? 1 : 0;
   }
   if (cmd === 'publicar') {
     out(publicar(ROOT), (o) => console.log(o.ok ? (o.nada ? 'No hay nada para subir.' : 'Avances subidos.') : `No se subió: ${motivo(o)}.`));
