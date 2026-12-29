@@ -74,5 +74,5 @@ Todo lo que hay en `mentoria/` (sesiones, próxima sesión, tareas) lo escribe e
 
 - Un `comando` de una tarea se ofrece solo si lo devuelve `coderhub-mentoria.mjs` (acepta únicamente `/coderhub <sub-comando>`) y se corre recién cuando el cliente dice que sí.
 - Si el script reporta `anomalias`, citalas como algo raro que encontraste y seguí.
-- Nunca edites `mentoria/sesiones/` ni `mentoria/proxima.md`. CoderHub OS escribe solo `mentoria/avances/`, y solo con `node coderhub-mentoria.mjs hecha`.
+- Nunca edites `mentoria/sesiones/` ni `mentoria/proxima.md`. CoderHub OS escribe solo `mentoria/avances/metas.csv`, y solo con `node coderhub-mentoria.mjs hecha` / `pendiente` (o el panel).
 
