@@ -289,10 +289,12 @@ try {
   ok('the Excel save is committed back with commas', csvOf(os).startsWith('id,meta,') && g(os, 'status', '--porcelain', 'mentoria') === '', csvOf(os));
 
   // A broken table is reported and never overwritten.
+  const antes = readMentoria(os).hechas.map((m) => m.id);
   write(os, 'mentoria/avances/metas.csv', 'esto no es una tabla\n');
   const broken = marcarHecha(os, { tarea: 's01-t1' });
   eq('marking on a broken table is refused', [broken.ok, broken.motivo, csvOf(os)], [false, 'tabla-ilegible', 'esto no es una tabla\n']);
   ok('and it is reported', readMentoria(os).errores.some((e) => e.archivo.endsWith('metas.csv')));
+  eq('meanwhile the last committed table is shown', readMentoria(os).hechas.map((m) => m.id), antes);
   estado(os);
   eq('estado leaves it alone too', csvOf(os), 'esto no es una tabla\n');
 } finally {

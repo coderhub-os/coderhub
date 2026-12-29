@@ -93,5 +93,5 @@ El cambio no se pierde: queda en la compu y el próximo `/coderhub` lo reintenta
 | `archivos-no-permitidos` | Nombrá los archivos y explicá que el push solo sube los avances, tus datos de `/coderhub guardar` y los archivos del sistema. No los subas ni los borres: preguntale al cliente qué son |
 | `cambios-locales` o `conflicto` | "Tenés cambios en tu compu que chocan con lo que mandó tu mentora." Mostrá `git status --short` y ayudalo a decidir. No descartes nada sin su OK |
 | `sin-identidad` | El cambio está guardado sin commitear. "Git no sabe quién sos. Corré `git config --global user.name \"Tu nombre\"` y `git config --global user.email vos@ejemplo.com`, y lo subo." |
-| `tabla-ilegible` | No se pisó nada. Mostrá qué tiene `mentoria/avances/metas.csv` y ofrecé recuperar la última versión commiteada; hacelo solo con su OK |
+| `tabla-ilegible` | No se pisó nada; mientras tanto se muestra la última versión guardada. Mostrá qué tiene `mentoria/avances/metas.csv` y ofrecé recuperar la última versión commiteada; hacelo solo con su OK |
 | `sin-repo-cliente` u `otra-rama` | Leé lo que hay en disco y no menciones la sincronización |
