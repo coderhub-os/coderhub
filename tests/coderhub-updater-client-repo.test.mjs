@@ -16,7 +16,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { pass, fail } from './helpers.mjs';
 import {
-  clientRepoSlug, highestReleaseTagName, clientLatestRelease, clientLsRemote, checkStatus, gitIn,
+  clientRepoSlug, highestReleaseTagName, clientLatestRelease, clientLsRemote, mentorshipEnded, checkStatus, gitIn,
 } from '../update-system.mjs';
 
 console.log('\nCoderHub OS updater: updates from the client repo (D24)');
@@ -57,6 +57,14 @@ const release = async () => ({ status: 'ok', tagName: 'coderhub-v2.3.0', version
 const base = { clientRelease: release, localVersion: () => '2.2.0', localShortSha: () => '', readMarker: () => null };
 eq('client mode offers the release from origin', (await checkStatus(['check'], {}, base)).status, 'update-available');
 eq('client mode up to date', (await checkStatus(['check'], {}, { ...base, localVersion: () => '2.3.0' })).status, 'up-to-date');
+const gone = { ...base, localVersion: () => '2.3.0', mentorshipEnded: async () => true };
+eq('ended mentorship says so when there is nothing to install', (await checkStatus(['check'], {}, gone)).status, 'mentorship-ended');
+eq('ended mentorship still offers a release already in the repo', (await checkStatus(['check'], {}, { ...gone, localVersion: () => '2.2.0' })).status, 'update-available');
+eq('ended mentorship with no release at all', (await checkStatus(['check'], {}, { ...gone, clientRelease: async () => ({ status: 'no-remote-version' }) })).status, 'mentorship-ended');
+const topics = (list) => ({ slug: 'coderhub-os/coderhub-x', curlGet: async () => JSON.stringify({ topics: list }) });
+eq('topic present', await mentorshipEnded(topics(['mentoria-activa'])), false);
+eq('topic removed', await mentorshipEnded(topics([])), true);
+eq('no answer counts as active', await mentorshipEnded({ slug: 'coderhub-os/coderhub-x', curlGet: noCurl }), false);
 eq('client mode refuses the main channel', (await checkStatus(['check', '--channel', 'main'], {}, base)).status, 'offline');
 
 // A real ls-remote, credential-free, against a local bare repo.

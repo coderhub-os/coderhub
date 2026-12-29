@@ -15,7 +15,10 @@ Run `node update-system.mjs check --force --channel "$UPDATE_CHANNEL"` and parse
 <!-- coderhub:start rate-limited (D19) -->
 - If `rate-limited`: Tell the user "No pude chequear si hay actualizaciones: GitHub limita las consultas desde tu red. Se libera a las {resetAt en tu hora local, HH:MM}. Si instalás `gh` y corrés `gh auth login` una vez, las consultas usan tu cuenta y no te vuelve a pasar." and stop.
 <!-- coderhub:end rate-limited -->
-- If `no-remote-version`: Tell the user "Couldn't determine the latest CoderHub OS release right now. Try again later." and stop.
+<!-- coderhub:start sin-releases (D24) -->
+- If `mentorship-ended`: Tell the user "No podés actualizar CoderHub OS porque ya no estás en la mentoría. Tu versión {local} sigue funcionando y tus datos no se tocan." and stop.
+- If `no-remote-version`: run `git remote get-url origin`. If it is a client repo (`coderhub-os/coderhub-<nombre>`), tell the user "Tu repo todavía no recibió ninguna versión de CoderHub OS, así que no hay nada para instalar. No es un problema de tu compu ni de tu conexión: pedile a tu mentora que active las actualizaciones de tu repo. Seguís con la versión {local} y tus datos no se tocan." Otherwise tell the user "No pude saber cuál es la última versión de CoderHub OS. Probá más tarde." Stop.
+<!-- coderhub:end sin-releases -->
 - If `managed-by-plugin`: CoderHub OS runs as a Claude Code plugin, and `apply` and `rollback` refuse. Tell the user that Claude updates the plugin: from its entry under `/plugin` → **Installed** (**Update now**), or, for a plugin added in Claude desktop, with **Check for updates** under **Customize → Plugins**. Stop.
 - If `worktree-without-main`: Tell the user:
   > "This is a linked git worktree on branch '{worktree_branch}', and no checkout has 'main' checked out, so there is no main checkout to update. Check out main in your main checkout and re-run, or set CAREER_OPS_UPDATE_IN_WORKTREE=1 to update this worktree's branch instead."

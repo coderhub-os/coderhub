@@ -331,6 +331,25 @@ function clientRefCommit(refspec, lsRemote = clientLsRemote) {
 const CLIENT_MAIN_CHANNEL_ERROR =
   'The main channel is not available in a CoderHub OS client install: this repo only receives published releases. ' +
   'Run `node update-system.mjs apply --confirm` without --channel.';
+/**
+ * True only when GitHub says the client's repo no longer has the topic that
+ * turns releases on. No `gh` login or no answer counts as still active.
+ * @param {{curlGet?: typeof curlGet, slug?: string}} [ctx]
+ */
+export async function mentorshipEnded(ctx = {}) {
+  const slug = ctx.slug || CLIENT_REPO_SLUG;
+  if (!slug || (!ctx.curlGet && !githubToken())) return false;
+  const raw = await (ctx.curlGet || curlGet)(`https://api.github.com/repos/${slug}`, [
+    '--header', 'Accept: application/vnd.github.v3+json',
+    '--header', 'User-Agent: career-ops-update-checker',
+  ]);
+  try {
+    const { topics } = JSON.parse(raw);
+    return Array.isArray(topics) && !topics.includes('mentoria-activa');
+  } catch {
+    return false;
+  }
+}
 // coderhub:end client-repo
 // The repo every fetch reads: the client's origin, or the template elsewhere.
 const TEMPLATE_REPO = 'https://github.com/coderhub-os/coderhub.git';
@@ -5735,8 +5754,9 @@ export async function resolveTargetRef(argv, env, ctx = {}) {
     if (latest.status === 'ok') return latest.tagName;
     throw new Error(
       `Could not read the CoderHub OS releases from your repo (${ORIGIN_URL}). Nothing was changed. ` +
-      (latest.detail ? `git said: ${latest.detail}. ` : 'It has no release tag yet. ') +
-      'Check your connection and that `git fetch` works in this folder, then retry.',
+      (latest.detail
+        ? `git said: ${latest.detail}. Check your connection and that \`git fetch\` works in this folder, then retry.`
+        : 'Your repo has not received any release yet: ask your mentor to turn on updates for it.'),
     );
   }
   // coderhub:end client-target
@@ -6036,15 +6056,24 @@ export async function checkStatus(argv, env, ctx = {}) {
   const clientMode = ctx.clientRelease || (CLIENT_REPO_SLUG && !ctx.curlGet);
   if (clientMode && resolveChannel(argv, env) === 'main') return { status: 'offline', local, detail: CLIENT_MAIN_CHANNEL_ERROR };
   // coderhub:end client-check
+  // coderhub:start client-ended (D24)
+  const ended = async () => clientMode && await (ctx.mentorshipEnded || mentorshipEnded)();
+  // coderhub:end client-ended
   const webCtx = { root: ctx.root, curlGet: runCurlGet };
   if (resolveChannel(argv, env) === 'main') return checkMainChannel(local, marker, runCurlGet, localSha, ctx.gitRemoteVersion || gitRemoteVersion, webCtx);
 
   const latest = clientMode ? await (ctx.clientRelease || clientLatestRelease)() : await latestRelease(runCurlGet); // coderhub (D24)
+  // coderhub:start client-ended-no-release (D24)
+  if (latest.status === 'no-remote-version' && await ended()) return { status: 'mentorship-ended', local };
+  // coderhub:end client-ended-no-release
   // coderhub:start rate-limited-reset (D19)
   if (latest.status !== 'ok') return { status: latest.status, local, ...(localSha ? { local_sha: localSha } : {}), ...(latest.tag ? { tag: latest.tag } : {}), ...(latest.detail ? { detail: latest.detail } : {}), ...(latest.resetAt ? { resetAt: latest.resetAt } : {}) };
   // coderhub:end rate-limited-reset
   const remote = latest.version;
   const web = await webComponentStatus(latest.tagName, webCtx);
+  // coderhub:start client-ended-latest (D24)
+  if (compareVersions(local, remote) >= 0 && await ended()) return { status: 'mentorship-ended', local };
+  // coderhub:end client-ended-latest
   if (compareVersions(local, remote) >= 0) return { status: 'up-to-date', local, remote, ...(localSha ? { local_sha: localSha } : {}), web };
   if (dismissalCovers(marker, remote, latest.publishedAt)) return { status: 'dismissed', local, remote, ...(localSha ? { local_sha: localSha } : {}), web };
   return { status: 'update-available', local, remote, ...(localSha ? { local_sha: localSha } : {}), reason: 'version-changed', changelog: latest.changelog.slice(0, 500), web };
