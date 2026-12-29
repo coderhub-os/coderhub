@@ -5735,8 +5735,9 @@ export async function resolveTargetRef(argv, env, ctx = {}) {
     if (latest.status === 'ok') return latest.tagName;
     throw new Error(
       `Could not read the CoderHub OS releases from your repo (${ORIGIN_URL}). Nothing was changed. ` +
-      (latest.detail ? `git said: ${latest.detail}. ` : 'It has no release tag yet. ') +
-      'Check your connection and that `git fetch` works in this folder, then retry.',
+      (latest.detail
+        ? `git said: ${latest.detail}. Check your connection and that \`git fetch\` works in this folder, then retry.`
+        : 'Your repo has not received any release yet: ask your mentor to turn on updates for it.'),
     );
   }
   // coderhub:end client-target
