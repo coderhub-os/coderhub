@@ -15,7 +15,7 @@ Pegás una oferta. Te dice si vale la pena.
 - **Es para vos?** Puntúa el rol contra tu CV real y te avisa si el fit es flojo. Podés ignorarlo.
 - **Vale la pena?** Arma el CV, la cover letter y las respuestas. Vos las leés. Vos las mandás.
 - **A quién le escribo?** Encuentra a la persona y te deja el mensaje listo. Nunca lo manda.
-- **Dónde queda todo?** Cada postulación queda en tu máquina. No se sube nada a ningún servidor nuestro.
+- **Dónde queda todo?** En tu máquina y en tu repo privado de GitHub, que está en la organización de CoderHub. El equipo de la mentoría lo ve para poder ayudarte.
 - **Qué me falta aprender?** Después de varios "no", te dice cuál es el gap.
 
 Las primeras corridas son medio crudas: todavía no te conoce. Hablale. Tu CV, qué buscás, qué no aceptás. La primera vez que lo abrís te pide todo eso por chat. No hay nada que configurar a mano.
@@ -24,7 +24,7 @@ Las primeras corridas son medio crudas: todavía no te conoce. Hablale. Tu CV, q
 
 - **Postularse solo.** Te arma la respuesta de cada campo; vos revisás y hacés clic en Submit. El script nunca hace el POST (`prepare-application.mjs`).
 - **Mandar emails.** Solo borradores. No hay forma de enviar mails en todo el código.
-- **Mandar tus datos a ningún lado.** Sin telemetría ni backend propio. Tu CV va de tu máquina al proveedor de IA que elegiste, y a ningún otro lado.
+- **Mandar tus datos a cualquier lado.** Van a dos lugares: el proveedor de IA que elegiste y tu repo privado en la organización de CoderHub. Sin telemetría.
 - **Empujarte a postularte debajo de 4.0/5.** Te va a decir que no. Podés hacerlo igual, y te lo va a marcar.
 
 Reformula tu CV; nunca tiene que inventarlo. Hoy esa regla vive en los prompts, todavía no en un chequeo de código. Leé cada CV antes de mandarlo.
@@ -249,7 +249,7 @@ Tu CV (`cv.md`), tu perfil (`config/profile.yml`), el tracker (`data/`), los rep
 
 **CoderHub OS es una herramienta local, no un servicio online.** Al usarla, aceptás que:
 
-1. **Tus datos son tuyos.** Tu CV y tus datos quedan en tu máquina y van directo al proveedor de IA que elijas (Anthropic, OpenAI, etc.). No los recolectamos ni tenemos acceso.
+1. **Tus datos son tuyos y el equipo de CoderHub los puede ver.** Tu CV, tu perfil, tu tracker, los reportes y los PDFs se guardan en tu máquina y se suben a tu repo privado en nuestra organización de GitHub. También van al proveedor de IA que elijas (Anthropic, OpenAI, etc.). No se suben tus diplomas, tus cartas de referencia ni las ofertas que recibís.
 2. **La IA la controlás vos.** Los prompts le indican que nunca se postule por vos, pero los modelos pueden fallar. Revisá todo lo que genera antes de mandarlo.
 3. **Respetás los términos de cada portal** (Greenhouse, Lever, Workday, LinkedIn, etc.). No lo uses para spamear empresas.
 4. **No hay garantías.** Las evaluaciones son recomendaciones. Los modelos pueden inventar skills o experiencia.
